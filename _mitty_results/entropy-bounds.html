@@ -1,27 +1,28 @@
 ---
 title: Entropy bounds for dilaton and Kerr–de Sitter black holes
-description: How fast can the temperature of a black hole change as its entropy grows? For Kerr–de Sitter black holes, Lean checks a sharp bound on that rate and a proof that the temperature peaks exactly once at fixed nonzero angular momentum.
+description: How fast can a black hole’s temperature change as its entropy grows? Lean checks sharper bounds for charged dilaton and rotating de Sitter black holes. In the rotating case, the temperature peaks exactly once at each admissible nonzero angular momentum.
 anchor: entropy-bounds
-date: 2026-12-12
+date: 2026-12-13
 candidate: true
 lean_proof: true
-draft_status: Draft · Kerr proofs checked in Lean
+draft_status: Draft · Both bounds checked in Lean
 proof_title: Read the Kerr proofs in Lean
 pdf: /mitty/entropy-bounds-draft.pdf
 repository: https://github.com/bendeguz06/mitty
 ---
-{% assign source = page.repository | append: '/blob/6fa13934843c6c9d2b3121c5dbe91a48c9b4e9db/examples/algebra/entropy' %}
-<p class="result-source"><a href="#lean-proof">Read the proofs</a> · <a href="{{ '/mitty/proofs/entropy-bounds.lean' | relative_url }}" download>Download Lean file</a> · <a href="{{ page.pdf | relative_url }}">Draft PDF</a> · <a href="{{ '/mitty/kerr-poles.pdf' | relative_url }}">Heat-capacity poles PDF</a></p>
+{% assign source = page.repository | append: '/blob/483ebfa3e01703bcb888ed20644a83a3c13b0965/examples/algebra/entropy' %}
+<p class="result-source"><a href="#dilaton-proof">Dilaton proof</a> · <a href="#lean-proof">Kerr proof</a> · <a href="#checked">What Lean checked</a> · <a href="{{ page.pdf | relative_url }}">Draft PDF</a> · <a href="{{ '/mitty/kerr-poles.pdf' | relative_url }}">Heat-capacity poles PDF</a></p>
 
 <h2 id="problem">Does the black hole get hotter or colder?</h2>
 <p>Imagine adding a little energy to a black hole while keeping its electric charge or angular momentum fixed. If the temperature falls as the entropy rises, the heat capacity is negative. If the temperature rises, it is positive.</p>
-<p>Write <i>S</i> for entropy, <i>T</i> for temperature and <i>U</i> for the slope of <i>T</i> against <i>S</i> at fixed charge. The slope stays well defined even where the heat capacity diverges. In <a href="https://arxiv.org/pdf/2507.17812v1#page=20">Appendices B and C of their preprint</a>, Kai-Peng Lu and H. Lü used numerical plots to test an upper bound on <i>U</i>. The draft replaces those two plots with inequalities.</p>
+<p>Write <i>S</i> for entropy, <i>T</i> for temperature and <i>U</i> for the slope of <i>T</i> against <i>S</i> at fixed charge. The slope stays well defined even where the heat capacity diverges. In <a href="https://arxiv.org/pdf/2507.17812v1#page=20">Appendices B and C of their preprint</a>, Kai-Peng Lu and H. Lü used numerical plots to test an upper bound on <i>U</i>. Both inequalities now have proofs in Lean, including the zeros on the boundaries of the plots.</p>
 
 <h2>Two sharper estimates</h2>
 <p>To compare black holes of different sizes, define <span class="inline-math"><i>B</i> = <i>S</i><sup>3/2</sup><i>U</i>/α</span> and <span class="inline-math">τ = <i>T</i>√<i>S</i>/α</span>. The original upper bound is <i>B</i> ≤ 1. The constant α depends on the family.</p>
 <p><strong>Charged dilaton black holes.</strong> Hold electric charge fixed and take <span class="inline-math">α = 1/(4√π)</span>. A quadratic Taylor estimate gives the <a href="https://arxiv.org/pdf/2610.35264v1#page=4">refinement proposed by Lu, Lü and Yang in Eq. (1.7)</a> for the singly charged Einstein–Maxwell–dilaton family across its full coupling range, <span class="inline-math">0 &lt; <i>N</i> ≤ 4</span>.</p>
 <p class="formula"><span><i>B</i> + 3τ/2 ≤ 1.</span></p>
-<p>At positive temperature, equality holds for the uncharged solution and for the Reissner–Nordström family. The draft also estimates how far the other solutions lie below the bound.</p>
+<p>At positive temperature, equality holds for the uncharged solution and for the Reissner–Nordström family. For the other solutions, write <i>p</i> = <i>N</i>/4, <i>d</i> = 1 − <i>p</i> and <i>v</i> = <i>q</i>/(μ + <i>q</i>) in terms of the charge parameter <i>q</i> and horizon radius μ. The gap is at least</p>
+<p class="formula"><span>1 − <i>B</i> − 3τ/2 ≥ <i>pdv</i>²(3 + <i>dv</i>)/(2[1 + (1 − 2<i>p</i>)<i>v</i>]).</span></p>
 <p><strong>Kerr–de Sitter black holes.</strong> Hold angular momentum and the cosmological constant Λ fixed. At the black hole event horizon, take <span class="inline-math">α = 1/(2√(2π))</span> and <span class="inline-math"><i>u</i> = Λ<i>S</i>/(3π)</span>. The sharp bound is</p>
 <p class="formula"><span><i>B</i> + 3τ/2 + 3τ²/8 + 17<i>u</i>/4 ≤ 1.</span></p>
 <p>The draft writes the difference between the two sides as a sum of nonnegative terms. Equality occurs only in the extremal Kerr limit with Λ = 0. Two families of positive-temperature examples approach that limit and show why none of the three coefficients can increase while the other two stay fixed.</p>
@@ -58,11 +59,19 @@ repository: https://github.com/bendeguz06/mitty
 <p>For mass parameter <i>m</i> and rotation parameter <i>a</i>, write <span class="inline-math">Ξ = 1 + Λ<i>a</i>²/3</span>. The <a href="https://arxiv.org/pdf/1301.5926v2#page=10">standard angular momentum</a> is <span class="inline-math"><i>J</i> = <i>ma</i>/Ξ²</span>. The sentence after <a href="https://arxiv.org/pdf/2507.17812v1#page=14">Eq. (56) in the preprint</a> uses an extra factor of 1/Ξ². Carrying that factor over to de Sitter space would hold <span class="inline-math"><i>K</i> = <i>ma</i>/Ξ⁴</span> fixed. Only the standard choice reproduces Eq. (59).</p>
 <p>For one event horizon with positive temperature, the draft finds opposite signs for the two slopes. With <i>r</i> the horizon radius, Λ<i>r</i>² = 2/5 and <i>a</i>²/<i>r</i>² = 5/13, the exact values are</p>
 <p class="formula"><span>8π²<i>r</i>³<i>U</i><sub>J</sub> = −533/98415,</span> <span>8π²<i>r</i>³<i>U</i><sub>K</sub> = 41/5589.</span></p>
-<p>The physical heat capacity at fixed <i>J</i> is negative here. The upper estimate survives either choice, so checking the bound alone would miss this difference.</p>
+<p>The physical heat capacity at fixed <i>J</i> is negative here. The slope at fixed <i>K</i> is higher wherever the black hole rotates and has positive temperature. Lean checks that even the sharper upper bound survives this change. Testing that bound alone would miss the sign reversal.</p>
 
 <p>The <a href="{{ '/mitty/kerr-poles.pdf' | relative_url }}">companion note</a> locates the full region where these signs differ. At fixed <i>a</i>²/<i>r</i>², the widest separation between the two pole curves is about 0.003245 in Λ<i>r</i>²/3. Only the fixed-<i>J</i> curve describes physical angular momentum.</p>
 
 <h2 id="checked">What Lean checked</h2>
-<p>Lean 4.24.0 checks the expression in Appendix C, Eq. (93), including its zero at the corner of the plot. It also checks the sharper Kerr inequality, its equality case in the closed domain, the three optimal coefficients and the single pole. The calculus starts with the explicit temperature formula and the event horizon domain.</p>
-<p>The <a href="{{ source }}/README.md">replay instructions</a> include a check against the proposed Appendix C statement and an audit of the axioms used. The proof file below contains all six audited theorems.</p>
-<p>The <a href="{{ source }}/draft.tex">draft</a> still needs independent review. The derivation from the metric, the dilaton result and the alternative <i>K</i> calculation are outside the Lean proof. Separate SymPy scripts check <a href="{{ source }}/verify.py">the thermodynamic identities</a> and <a href="{{ source }}/kerr_poles.py">the sign comparison</a>. Priority and comparison with the <a href="https://doi.org/10.1103/3hqz-45z5">published article</a> remain open.</p>
+<p><strong>Charged dilaton.</strong> Starting with the horizon data in Eqs. (33)–(35), Lean differentiates along a smooth path with <i>q</i>(μ + <i>q</i>) constant. It checks the gap, both equality cases and the exact expression in Appendix B, Eq. (88).</p>
+<p><strong>Kerr–de Sitter.</strong> Given the metric coefficients, the area law and the local Hawking temperature formula, Lean computes the entropy and temperature at a positive horizon radius with a positive radial derivative of the horizon polynomial. It also constructs a horizon for every allowed reduced state. The proofs cover Appendix C, Eq. (93), the three optimal coefficients, the single pole at fixed <i>J</i>, the derivative along a differentiable path at fixed <i>K</i> and the opposite signs above.</p>
+<p>The <a href="{{ source }}/README.md">offline replay</a> checks both proposed statements against the preprint formulas as transcribed and audits 22 declarations in Lean 4.24.0. Separate SymPy calculations check <a href="{{ source }}/verify.py">the thermodynamic identities</a> and <a href="{{ source }}/kerr_poles.py">the pole curves and their maximum separation</a>.</p>
+<p>The <a href="{{ source }}/draft.tex">manuscript</a> remains a draft. Priority and comparison with the <a href="https://doi.org/10.1103/3hqz-45z5">journal version</a> remain open.</p>
+
+<details class="lean-proof" id="dilaton-proof">
+  <summary>Read the dilaton proofs in Lean</summary>
+  <p><a href="{{ '/mitty/proofs/dilaton-entropy.lean' | relative_url }}" download>Download proof (.lean)</a></p>
+  {% capture dilaton_code %}{% include mitty-proofs/dilaton-entropy.lean %}{% endcapture %}
+  <pre><code>{{ dilaton_code | escape }}</code></pre>
+</details>

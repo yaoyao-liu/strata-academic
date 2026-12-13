@@ -29,7 +29,7 @@ repository: https://github.com/bendeguz06/mitty
       <div class="entries result-description">
         <h3><a href="{{ draft.url | relative_url }}">{{ draft.title | escape }}</a></h3>
         <p>{{ draft.description | escape }}</p>
-        <p class="result-source"><a href="{{ draft.url | relative_url }}">Read the note</a>{% if draft.lean_proof %} · <a href="{{ draft.url | relative_url }}#lean-proof">Lean proofs</a>{% endif %}{% if draft.pdf %} · <a href="{{ draft.pdf | relative_url }}">Draft PDF</a>{% endif %} · <a href="{{ draft.url | relative_url }}#checked">What was checked</a></p>
+        <p class="result-source"><a href="{{ draft.url | relative_url }}">Read the note</a>{% if draft.anchor == 'entropy-bounds' %} · <a href="{{ draft.url | relative_url }}#dilaton-proof">Dilaton proof</a> · <a href="{{ draft.url | relative_url }}#lean-proof">Kerr proof</a>{% elsif draft.lean_proof %} · <a href="{{ draft.url | relative_url }}#lean-proof">Lean proofs</a>{% endif %}{% if draft.pdf %} · <a href="{{ draft.pdf | relative_url }}">Draft PDF</a>{% endif %} · <a href="{{ draft.url | relative_url }}#checked">What was checked</a></p>
       </div>
     </section>
   {% endfor %}

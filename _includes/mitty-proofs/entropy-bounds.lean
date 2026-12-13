@@ -1,4 +1,5 @@
 import Mathlib.Data.Real.Sqrt
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Positivity
@@ -106,8 +107,8 @@ end KerrEntropy
 # Sharp rotating bound in intrinsic coordinates
 
 Here u = g² S / π, w = (2πJ/S)² / (1-u) and x = √((1+w)/2).
-The final section relates B and τ to the reduced temperature function and its
-derivative. The physical interpretation and derivation from the metric are separate.
+The slope reduction below relates B and τ to the reduced temperature function and its
+derivative. The final sections derive the state formula from the horizon metric coefficients.
 -/
 
 namespace KerrSharp
@@ -262,8 +263,8 @@ end KerrSharp
 With g > 0 fixed use u = g² S / π, q = (2g² J)², T = 4π T_physical / g.
 The input is the explicit temperature function. See also Anninos and Anous,
 arXiv:1002.1717, Section 3 and Appendix A. The open event horizon
-condition is 0 < u < 1/3 and q < edge u. Units and the physical identification
-of the horizon are outside this theorem.
+condition is 0 < u < 1/3 and q < edge u. The KerrGeometry section below supplies the change of units
+and the map to and from upward roots of the radial polynomial.
 -/
 
 namespace KerrPole
@@ -617,3 +618,431 @@ theorem sharp_constants :
    fun d h => optimal.2.2 d (to_valid h)⟩
 
 end KerrPole
+
+/-!
+# From the Kerr–de Sitter metric to the fixed-J inequality
+
+We start from the explicit metric coefficients of Lu and Lü, arXiv:2507.17812v1
+(54)–(55) with the de Sitter sign, a positive simple upward root of Δ,
+and J = ma/Ξ². We use x = cos θ and the horizon generator ∂t + Ω ∂φ.
+We adopt the area law and the local nondegenerate horizon prescription
+4πT = √((−χ²)' (gʳʳ)') as the physical definitions. The prime is radial
+with Ω held at its horizon value. Einstein's equations and the geometric
+proof of those thermodynamic prescriptions are outside this calculation.
+-/
+namespace KerrGeometry
+open Real
+
+def R (a r : ℝ) := r^2+a^2
+def X (g a : ℝ) := 1+g^2*a^2
+def sigma (a x r : ℝ) := r^2+a^2*x^2
+def polar (g a x : ℝ) := 1+g^2*a^2*x^2
+def delta (g a m r : ℝ) := R a r*(1-g^2*r^2)-2*m*r
+def omega (g a r : ℝ) := a*X g a/R a r
+def J (g a m : ℝ) := m*a/X g a^2
+def invRadial (g a m x r : ℝ) := delta g a m r/sigma a x r
+def generator (g a m x Ω r : ℝ) :=
+  invRadial g a m x r * (1-a*(1-x^2)*Ω/X g a)^2 -
+  polar g a x*(1-x^2)/sigma a x r * (a-R a r*Ω/X g a)^2
+
+def hawking (g a m x r : ℝ) :=
+  √(deriv (generator g a m x (omega g a r)) r * deriv (invRadial g a m x) r)/(4*π)
+
+def regular (g a m r : ℝ) : Prop :=
+  0 < r ∧ delta g a m r = 0 ∧ 0 < deriv (delta g a m) r
+
+/-- The product of the two angular coefficients, extended at the poles after
+cancelling the polar coordinate factor. -/
+def detH (g a r x : ℝ) :=
+  sigma a x r/polar g a x * (polar g a x/sigma a x r*(R a r/X g a)^2)
+
+theorem angular {g a r x : ℝ} (hr : 0 < r) (hx : x^2 < 1) :
+    sigma a x r / (polar g a x * (1-x^2)) *
+      (polar g a x * (1-x^2) / sigma a x r * (R a r / X g a)^2) = detH g a r x := by
+  have hh := sub_pos.mpr hx
+  unfold detH sigma polar X
+  field_simp
+
+def entropy (g a r : ℝ) :=
+  (∫ x in (-1:ℝ)..1, ∫ _φ in (0:ℝ)..(2*π), √(detH g a r x))/4
+
+theorem area_law {g a r : ℝ} (hr : 0 < r) :
+    entropy g a r = π*R a r/X g a := by
+  have hdet (x : ℝ) : √(detH g a r x) = R a r/X g a := by
+    have hd : detH g a r x = (R a r/X g a)^2 := by
+      unfold detH sigma polar X
+      field_simp
+    rw [hd, Real.sqrt_sq (by unfold R X; positivity)]
+  simp only [entropy, hdet, intervalIntegral.integral_const, smul_eq_mul]
+  ring
+
+private theorem dDelta (g a m r : ℝ) :
+    HasDerivAt (delta g a m) (2*r*(1-g^2*r^2)-2*g^2*r*R a r-2*m) r := by
+  have h := hasDerivAt_id' r
+  have hR := (h.fun_pow 2).add_const (a^2)
+  have hk := ((h.fun_pow 2).const_mul (g^2)).const_sub 1
+  apply ((hR.fun_mul hk).fun_sub (h.const_mul (2*m))).congr_deriv
+  unfold R
+  norm_num
+  ring
+
+/-- The angular factors cancel in the horizon temperature. -/
+theorem temperature {g a m r : ℝ} (h : regular g a m r) (x : ℝ) :
+    hawking g a m x r = deriv (delta g a m) r / (4*π*R a r) := by
+  obtain ⟨hr, hz, hd⟩ := h
+  have hs : 0 < sigma a x r := by unfold sigma; positivity
+  have hR : 0 < R a r := by unfold R; positivity
+  have hX : 0 < X g a := by unfold X; positivity
+  have hi := hasDerivAt_id' r
+  have hσ := (hi.fun_pow 2).add_const (a^2*x^2)
+  have hh : HasDerivAt (invRadial g a m x) (deriv (delta g a m) r / sigma a x r) r := by
+    apply ((dDelta g a m r).fun_div hσ hs.ne').congr_deriv
+    rw [hz, (dDelta g a m r).deriv]
+    unfold sigma
+    field_simp
+    ring
+  let Ω := omega g a r
+  have he : a-R a r*Ω/X g a = 0 := by
+    unfold Ω omega
+    field_simp
+    ring
+  have hind : 1-a*(1-x^2)*Ω/X g a = sigma a x r/R a r := by
+    unfold Ω omega
+    field_simp
+    unfold R sigma
+    ring
+  have hf := (hasDerivAt_const r (polar g a x*(1-x^2))).fun_div hσ hs.ne'
+  have ht := (((((hi.fun_pow 2).add_const (a^2)).mul_const Ω).div_const
+    (X g a)).const_sub a).fun_pow 2
+  have hn : HasDerivAt (generator g a m x Ω)
+      (deriv (delta g a m) r * sigma a x r / R a r^2) r := by
+    apply ((hh.mul_const ((1-a*(1-x^2)*Ω/X g a)^2)).fun_sub (hf.fun_mul ht)).congr_deriv
+    rw [hind]
+    unfold R at he
+    rw [he]
+    norm_num
+    field_simp
+  unfold hawking
+  rw [hn.deriv, hh.deriv, show deriv (delta g a m) r * sigma a x r / R a r^2 *
+      (deriv (delta g a m) r / sigma a x r) = (deriv (delta g a m) r/R a r)^2 by
+        field_simp, Real.sqrt_sq (by positivity)]
+  ring
+
+def U (g S : ℝ) := g^2*S/π
+def Q (g j : ℝ) := (2*g^2*j)^2
+def stateT (g j S : ℝ) := g/(4*π) * KerrPole.T (Q g j) (U g S)
+
+open KerrPole
+
+/-- Squared alternative charge (2g²K)² in the intrinsic chart, K = J/Ξ². -/
+def altQ (u w : ℝ) := u^2*(1-u)^5*w*(1+w)^4/(1+w-u)^4
+
+/-- Eliminate the horizon mass. Every upward simple horizon with g > 0
+belongs to the pole theorem's open domain, with the same temperature. -/
+theorem horizon {g a m r : ℝ} (hg : 0 < g) (h : regular g a m r) (x : ℝ) :
+    allowed (Q g (J g a m)) (U g (entropy g a r)) ∧
+    stateT g (J g a m) (entropy g a r) = hawking g a m x r ∧
+    altQ (U g (entropy g a r)) (spin (Q g (J g a m)) (U g (entropy g a r))) =
+      Q g (J g a m/X g a^2) := by
+  have hr := h.1
+  have hz := h.2.1
+  have hd := h.2.2
+  have hR : 0 < R a r := by unfold R; positivity
+  have hX : 0 < X g a := by unfold X; positivity
+  have hm : m = R a r*(1-g^2*r^2)/(2*r) := by
+    unfold delta at hz
+    rw [eq_div_iff (by positivity)]
+    linarith
+  let u := U g (entropy g a r)
+  let q := Q g (J g a m)
+  have hu : u = g^2*R a r/X g a := by
+    unfold u U
+    rw [area_law hr]
+    field_simp
+  have h0 : 0 < u := by rw [hu]; positivity
+  have h1 : 1-u = (1-g^2*r^2)/X g a := by
+    rw [hu]
+    field_simp
+    unfold R X
+    ring
+  have hd' : r*deriv (delta g a m) r = r^2-a^2-g^2*r^2*(3*r^2+a^2) := by
+    rw [(dDelta g a m r).deriv, hm]
+    unfold R
+    field_simp
+    ring
+  have hr1 : 0 < 1-g^2*r^2 := by
+    apply pos_of_mul_pos_right _ (sq_nonneg r)
+    nlinarith [mul_pos hr hd, sq_nonneg a, sq_nonneg (g*r^2), sq_nonneg (g*r*a)]
+  have hu1 : 0 < 1-u := h1.symm ▸ div_pos hr1 hX
+  have hq : q = u^2*(1-u)^2*(a^2/r^2) := by
+    unfold q Q J
+    rw [hm, h1, hu]
+    field_simp
+  have hw : spin q u = (1-u)*(a^2/r^2) := by
+    rw [spin, hq]
+    field_simp
+  have hw0 : 0 ≤ spin q u := by rw [hw]; positivity
+  have hV : 1+spin q u = R a r/(r^2*X g a) := by
+    rw [hw,h1]
+    field_simp
+    unfold R X
+    ring
+  have hn : 1-3*u-spin q u = deriv (delta g a m) r/(r*X g a) := by
+    rw [hw,h1,hu]
+    field_simp
+    unfold R X
+    linear_combination -hd'
+  have hp : 0 < 1-3*u-spin q u := by rw [hn]; positivity
+  have had : allowed q u := by
+    refine ⟨⟨h0, by linarith⟩, ?_⟩
+    have hlt := sub_pos.mp hp
+    rw [spin, div_lt_iff₀ (by positivity)] at hlt
+    simpa only [edge, mul_comm (1-3*u)] using hlt
+  have hs : √(u*(1+spin q u)) = g*R a r/(r*X g a) := by
+    rw [hV, hu, show g^2*R a r/X g a * (R a r/(r^2*X g a)) =
+      (g*R a r/(r*X g a))^2 by field_simp, Real.sqrt_sq (by positivity)]
+  refine ⟨had, ?_, ?_⟩
+  · change g/(4*π)*((1-3*u-spin q u)/√(u*(1+spin q u))) = _
+    rw [temperature h, hn, hs]
+    field_simp
+  · have hchi : 1+spin q u-u = X g a*(1-u)*(1+spin q u) := by
+      rw [hV, h1, hu]
+      field_simp
+    have hq2 : Q g (J g a m/X g a^2) = q/X g a^4 := by
+      unfold q Q
+      ring
+    change altQ u (spin q u) = _
+    rw [hq2, altQ, hchi]
+    have hz1 : 0 < 1+spin q u := by positivity
+    have hbase : q = u^2*(1-u)*spin q u := by
+      unfold spin
+      field_simp
+    field_simp
+    linarith
+
+/-- Change variables back to entropy, holding J and g fixed.
+The scaling factor √(8πS) is √S/α in the rotating normalization. -/
+theorem physical_bound {g a m r : ℝ} (hg : 0 < g) (h : regular g a m r) (x : ℝ) :
+    let S := entropy g a r
+    let τ := √(8*π*S)*hawking g a m x r
+    S*√(8*π*S)*deriv (stateT g (J g a m)) S + 3/2*τ + 3/8*τ^2 + 17/4*U g S < 1 := by
+  let S := entropy g a r
+  let j := J g a m
+  have hs : 0 < S := by unfold S; rw [area_law h.1]; unfold R X; have := h.1; positivity
+  obtain ⟨had,he,_⟩ := horizon hg h x
+  have hq : 0 ≤ Q g j := sq_nonneg _
+  have hh := bound hq had
+  have dU : HasDerivAt (U g) (g^2/π) S := by
+    simpa only [mul_one] using (((hasDerivAt_id' S).const_mul (g^2)).div_const π)
+  have dt := (temperature_deriv hq had.1).differentiableAt.hasDerivAt
+  have hder : HasDerivAt (stateT g j)
+      (g/(4*π)*(deriv (T (Q g j)) (U g S)*(g^2/π))) S :=
+    (dt.comp S dU).const_mul (g/(4*π))
+  have scale : √(U g S/2) = √(8*π*S)*(g/(4*π)) := by
+    have hb : U g S/2 = (√(8*π*S)*(g/(4*π)))^2 := by
+      rw [mul_pow, Real.sq_sqrt (by positivity)]
+      unfold U
+      field_simp
+      ring
+    rw [hb, Real.sqrt_sq (by positivity)]
+  have ht : √(8*π*S)*hawking g a m x r = normalized (Q g j) (U g S) := by
+    rw [← he, normalized, scale]
+    change _ * (g/(4*π) * T (Q g j) (U g S)) = _
+    ring
+  have hb : S*√(8*π*S)*deriv (stateT g j) S = slopeB (Q g j) (U g S) := by
+    rw [hder.deriv, slopeB, scale]
+    unfold U
+    ring
+  dsimp only
+  rw [ht, hb]
+  exact hh
+
+/-- Conversely every admissible pair is realized, including zero spin.
+Only the magnitude of J matters, since q is its squared dimensionless value. -/
+theorem realize {q u g : ℝ} (hg : 0 < g) (hq : 0 ≤ q) (ha : allowed q u) :
+    ∃ r a m : ℝ, regular g a m r ∧ U g (entropy g a r) = u ∧ Q g (J g a m) = q := by
+  have hu := ha.1.1
+  have hu1 : 0 < 1-u := by linarith [ha.1.2]
+  let w := spin q u
+  have hw : 0 ≤ w := by unfold w spin; positivity
+  have hn : 0 < 1-3*u-w := by
+    rw [sub_pos]
+    unfold w spin
+    rw [div_lt_iff₀ (by positivity)]
+    simpa only [edge, mul_comm (1-3*u)] using ha.2
+  let r := Real.sqrt (u/(1+w))/g
+  let a := r * Real.sqrt (w/(1-u))
+  let m := R a r*(1-g^2*r^2)/(2*r)
+  have hr : 0 < r := by unfold r; positivity
+  have hx : 0 < X g a := by unfold X; positivity
+  have hr2 : g^2*r^2 = u/(1+w) := by
+    unfold r
+    rw [div_pow, Real.sq_sqrt (by positivity)]
+    field_simp
+  have ha2 : a^2 = r^2*(w/(1-u)) := by
+    unfold a
+    rw [mul_pow, Real.sq_sqrt (by positivity)]
+  have hz : delta g a m r = 0 := by
+    unfold delta m
+    field_simp
+    ring
+  have he : g^2 * R a r = u * X g a := by
+    unfold R X
+    rw [mul_add, ha2, ← mul_assoc (g^2) (r^2), hr2]
+    field_simp
+    ring
+  have hu' : U g (entropy g a r) = u := by
+    rw [U, area_law hr]
+    field_simp
+    rw [he, mul_comm u]
+  have h1 : 1-g^2*r^2 = (1-u)*X g a := by
+    unfold R X at he
+    unfold X
+    linarith
+  have hq' : Q g (J g a m) = q := by
+    have hq1 : Q g (J g a m) = u^2*(1-u)^2*(a^2/r^2) := by
+      unfold Q J m
+      rw [h1]
+      field_simp
+      linear_combination a^2*(g^2*R a r + u*X g a) * he
+    rw [hq1, ha2]
+    unfold w spin
+    field_simp
+  have hd : 0 < deriv (delta g a m) r := by
+    have id : r*deriv (delta g a m) r = r^2*(1-3*u-w)*X g a := by
+      rw [(dDelta g a m r).deriv]
+      unfold m
+      rw [h1]
+      have ht : a^2*(1-u) = r^2*w := by rw [ha2]; field_simp
+      field_simp
+      unfold R at he ⊢
+      linear_combination -2*r^2*he - X g a*ht
+    exact pos_of_mul_pos_right (id.symm ▸ show 0 < r^2*(1-3*u-w)*X g a by positivity) hr.le
+  exact ⟨r,a,m,⟨hr,hz,hd⟩,hu',hq'⟩
+
+end KerrGeometry
+
+/-! ## Sensitivity to the extra factor in the angular momentum
+Hold the alternative charge K fixed along a differentiable curve w(u).
+Use the same numerator normalization as in KerrPole.temperature_deriv. -/
+namespace KerrSensitivity
+open KerrGeometry Filter Topology
+
+def E (u w : ℝ) := (1+w)*(1+w-u)-4*u*w
+def P (u w : ℝ) := (3-4*u)/(1-u)*w^2+6*(1-2*u)*w-(1+3*u)
+def correction (u w : ℝ) := 4*w^2*(3-3*u+w)/((1-u)*E u w)
+def altP (u w : ℝ) := P u w + u*(1-3*u-w)*correction u w
+
+def temp (f : ℝ → ℝ) (u : ℝ) := (1-3*u-f u)/Real.sqrt (u*(1+f u))
+
+private theorem E_pos {u w : ℝ} (hw : 0 ≤ w) (hn : 0 ≤ 1-3*u-w) : 0 < E u w := by
+  have h : 0 < 1-u := by linarith
+  have h' : 0 < 2-5*u := by linarith
+  unfold E
+  nlinarith [mul_nonneg h'.le hw]
+
+set_option maxHeartbeats 800000 in
+private theorem velocity {u : ℝ} {f : ℝ → ℝ} (hu : 0 < u) (hw : 0 ≤ f u)
+    (hn : 0 < 1-3*u-f u) (hd : DifferentiableAt ℝ f u)
+    (hc : ∀ᶠ t in 𝓝 u, altQ t (f t) = altQ u (f u)) :
+    u*(1-u)*E u (f u)*deriv f u =
+      f u*(3*u-2)*E u (f u) - 4*u*(f u)^2*(1-3*u-f u) := by
+  have h1 : 0 < 1-u := by linarith
+  have h2 : 0 < 1+f u-u := by linarith
+  have hi := hasDerivAt_id' u
+  have hf := hd.hasDerivAt
+  have ht := ((((hi.fun_pow 2).fun_mul ((hi.const_sub 1).fun_pow 5)).fun_mul hf).fun_mul
+    ((hf.const_add 1).fun_pow 4)).fun_div (((hf.const_add 1).fun_sub hi).fun_pow 4)
+    (show (1+f u-u)^4 ≠ 0 by positivity)
+  have hz := ht.unique ((hasDerivAt_const u (altQ u (f u))).congr_of_eventuallyEq hc)
+  have hzero := (div_eq_zero_iff.mp hz).resolve_right
+    (show ((1+f u-u)^4)^2 ≠ 0 by positivity)
+  apply mul_left_cancel₀ (show u*(1-u)^4*(1+f u)^3*(1+f u-u)^3 ≠ 0 by positivity)
+  unfold E
+  norm_num at hzero
+  linear_combination hzero
+
+/-- Exact alternative derivative for any differentiable fixed-K curve. -/
+theorem alternative {u : ℝ} {f : ℝ → ℝ} (hu : 0 < u) (hw : 0 ≤ f u)
+    (hn : 0 < 1-3*u-f u) (hd : DifferentiableAt ℝ f u)
+    (hc : ∀ᶠ t in 𝓝 u, altQ t (f t) = altQ u (f u)) :
+    HasDerivAt (temp f) (altP u (f u)/(2*Real.sqrt (u*(1+f u))^3)) u := by
+  have h1 : 0 < 1-u := by linarith
+  have he := E_pos hw hn.le
+  have hvel := velocity hu hw hn hd hc
+  have hi := hasDerivAt_id' u
+  have hf := hd.hasDerivAt
+  have hrad : 0 < u*(1+f u) := by positivity
+  have hs := (hi.fun_mul (hf.const_add 1)).sqrt hrad.ne'
+  apply ((((hi.const_mul 3).const_sub 1).fun_sub hf).fun_div hs
+    (Real.sqrt_pos_of_pos hrad).ne').congr_deriv
+  unfold altP P correction
+  field_simp
+  rw [Real.sq_sqrt hrad.le]
+  linear_combination -(3-3*u+f u)*hvel
+
+theorem ordered {u w : ℝ} (hu : 0 < u) (hw : 0 < w) (hn : 0 < 1-3*u-w) :
+    P u w < altP u w := by
+  have h1 : 0 < 1-u := by linarith
+  have h2 : 0 < 3-3*u+w := by linarith
+  have he := E_pos hw.le hn.le
+  unfold altP correction
+  exact lt_add_of_pos_right _ (by positivity)
+
+/-- Intrinsic coordinates of h = 2/15, z = 5/13 in the companion note. -/
+theorem opposite :
+    0 < (1:ℝ)-3*(36/205)-13/41 ∧
+    P (36/205) (13/41) < 0 ∧ 0 < altP (36/205) (13/41) := by
+  norm_num [P, altP, correction, E]
+
+open KerrSharp
+
+private theorem control {u x : ℝ} (hu : 0 ≤ u) (hw : 0 ≤ w x) (hn : 0 ≤ n u x) :
+    correction u (w x) ≤ 4*x^2 := by
+  unfold n at hn
+  have h1 : 0 < 1-u := by linarith
+  have h2 : 0 ≤ 1-w x := by linarith
+  have he := E_pos hw hn
+  have ha : w x*(3-3*u+w x) ≤ E u (w x) := by
+    unfold E
+    nlinarith [mul_nonneg hu h2]
+  have hb : w x ≤ (1-u)*x^2 := by
+    have id : 2*x^2 = 1+w x := by unfold w; ring
+    nlinarith [mul_nonneg hu h2, congrArg (fun t => u*t) id]
+  unfold correction
+  rw [div_le_iff₀ (by positivity)]
+  nlinarith [mul_le_mul_of_nonneg_left ha hw, mul_le_mul_of_nonneg_right hb he.le]
+
+/-- The bound survives the change of constraint on the entire closed triangle. -/
+theorem alternative_bound {u x : ℝ} (hd : domain u x) :
+    altP u (w x)/(8*x^3) + 3/2*tau u x + 3/8*tau u x^2 + 17/4*u ≤ 1 := by
+  obtain ⟨hu,hx,hw,hn⟩ := hd
+  have hu1 : 0 < 1-u := by unfold n at hn; linarith
+  have hx1 : 0 ≤ 1-x := by unfold n w at hn; nlinarith
+  have hn4 : n u x ≤ 4*(1-x) := by unfold n w; nlinarith [sq_nonneg (1-x)]
+  let p := 61*x^2-23+(1-x)*(8*x^2+7)
+  have hpp : 0 < p := by
+    have : 0 < 61*x^2-23 := by unfold w at hw; linarith
+    unfold p
+    positivity
+  have hbig : 32*x^2 ≤ p + 18*x := by
+    have hf : 1/2 ≤ x^2 := by unfold w at hw; linarith
+    have hl : 1/2 ≤ x := by nlinarith
+    unfold p
+    nlinarith [show 0 ≤ (1-x)*(8*x^2+7) by positivity]
+  have hdiff : 0 ≤ (1-x)^3*(3*x^2+9*x+4)+u*(1-x)*p/2+9*u*x*n u x/4 -
+      u*n u x*correction u (w x) := by
+    have hc := control hu hw hn
+    have ht := mul_le_mul_of_nonneg_left hc (mul_nonneg hu hn)
+    have hk := mul_le_mul_of_nonneg_left hbig (mul_nonneg hu hn)
+    have hm := mul_le_mul_of_nonneg_left hn4 (mul_nonneg hu hpp.le)
+    have hfirst : 0 ≤ (1-x)^3*(3*x^2+9*x+4) := by positivity
+    linarith
+  rw [← sub_nonneg, ← mul_nonneg_iff_of_pos_left (show 0 < 8*x^3*(1-u) by positivity)]
+  convert add_nonneg (mul_nonneg hu1.le hdiff) (mul_nonneg (sq_nonneg u) (sq_nonneg (w x))) using 1
+  unfold altP P tau n p
+  field_simp
+  unfold w
+  ring
+
+end KerrSensitivity

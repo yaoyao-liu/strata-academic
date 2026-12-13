@@ -11,7 +11,7 @@ bio: I'm 20, from Hungary, a first-year physics student at ETH Zürich and inter
 ### [Mitty]({{ '/mitty/' | relative_url }})
 <span class="meta">2026</span><br>
 Solve physics with Claude Code. Lean checks the proofs and counterexamples of settled problems.<br>
-[Black hole entropy bounds]({{ '/mitty/entropy-bounds/' | relative_url }}) · [Kerr proofs in Lean]({{ '/mitty/entropy-bounds/#lean-proof' | relative_url }})
+[Black hole entropy bounds]({{ '/mitty/entropy-bounds/' | relative_url }}) · [Dilaton proof]({{ '/mitty/entropy-bounds/#dilaton-proof' | relative_url }}) · [Kerr proof]({{ '/mitty/entropy-bounds/#lean-proof' | relative_url }})
 
 ### [Polya](https://github.com/Polya-gh/)
 <span class="meta">2026 · Discontinued</span><br>
