@@ -10,7 +10,7 @@ proof_title: Read the Kerr proofs in Lean
 pdf: /mitty/entropy-bounds-draft.pdf
 repository: https://github.com/bendeguz06/mitty
 ---
-{% assign source = page.repository | append: '/blob/483ebfa3e01703bcb888ed20644a83a3c13b0965/examples/algebra/entropy' %}
+{% assign source = page.repository | append: '/blob/5c51dfbebb69ea8eb18c92dd574170e45ed2ffbb/examples/algebra/entropy' %}
 <p class="result-source"><a href="#dilaton-proof">Dilaton proof</a> · <a href="#lean-proof">Kerr proof</a> · <a href="#checked">What Lean checked</a> · <a href="{{ page.pdf | relative_url }}">Draft PDF</a> · <a href="{{ '/mitty/kerr-poles.pdf' | relative_url }}">Heat-capacity poles PDF</a></p>
 
 <h2 id="problem">Does the black hole get hotter or colder?</h2>
@@ -63,11 +63,16 @@ repository: https://github.com/bendeguz06/mitty
 
 <p>The <a href="{{ '/mitty/kerr-poles.pdf' | relative_url }}">companion note</a> locates the full region where these signs differ. At fixed <i>a</i>²/<i>r</i>², the widest separation between the two pole curves is about 0.003245 in Λ<i>r</i>²/3. Only the fixed-<i>J</i> curve describes physical angular momentum.</p>
 
+<h2 id="priority">Which results might be new?</h2>
+<p>The two source checks confirmed that the draft covers the full claims in Appendices B and C. For Kerr, the original sign follows directly from <a href="https://arxiv.org/pdf/2507.17812v1#page=12">Lu and Lü’s formulas</a>. At fixed <i>a</i>²/<i>r</i>², the numerator of the normalized slope decreases from its flat Kerr value as Λ becomes positive. Its positive denominator is at least as large as in flat space. The flat bound therefore implies <i>B</i> &lt; 1.</p>
+<p>For the dilaton family, concavity alone proves the refined upper bound. The <a href="{{ source }}/README.md#what-follows-from-the-published-formulas">short proofs</a> show how the quadratic estimate improves it. The literature search found no earlier explicit proof for the full family, but priority remains uncertain.</p>
+<p><a href="https://arxiv.org/pdf/2505.02674#page=13">Mariani and Toldo’s near-extremal formulas</a> already imply the coefficient 17/4 on the cold branch near the flat limit. The strongest candidate for a new result is the <strong>global Kerr inequality</strong> with both corrections, 3τ²/8 + 17<i>u</i>/4, and the proof that each coefficient is optimal.</p>
+
 <h2 id="checked">What Lean checked</h2>
 <p><strong>Charged dilaton.</strong> Starting with the horizon data in Eqs. (33)–(35), Lean differentiates along a smooth path with <i>q</i>(μ + <i>q</i>) constant. It checks the gap, both equality cases and the exact expression in Appendix B, Eq. (88).</p>
 <p><strong>Kerr–de Sitter.</strong> Given the metric coefficients, the area law and the local Hawking temperature formula, Lean computes the entropy and temperature at a positive horizon radius with a positive radial derivative of the horizon polynomial. It also constructs a horizon for every allowed reduced state. The proofs cover Appendix C, Eq. (93), the three optimal coefficients, the single pole at fixed <i>J</i>, the derivative along a differentiable path at fixed <i>K</i> and the opposite signs above.</p>
 <p>The <a href="{{ source }}/README.md">offline replay</a> checks both proposed statements against the preprint formulas as transcribed and audits 22 declarations in Lean 4.24.0. Separate SymPy calculations check <a href="{{ source }}/verify.py">the thermodynamic identities</a> and <a href="{{ source }}/kerr_poles.py">the pole curves and their maximum separation</a>.</p>
-<p>The <a href="{{ source }}/draft.tex">manuscript</a> remains a draft. Priority and comparison with the <a href="https://doi.org/10.1103/3hqz-45z5">journal version</a> remain open.</p>
+<p>The <a href="{{ source }}/draft.tex">manuscript</a> remains a draft. The <a href="{{ source }}/README.md#what-follows-from-the-published-formulas">independent checks</a> used the arXiv preprint. The novelty decisions stopped the review before the three full manuscript checks. The <a href="https://doi.org/10.1103/3hqz-45z5">journal version</a> was unavailable for comparison.</p>
 
 <details class="lean-proof" id="dilaton-proof">
   <summary>Read the dilaton proofs in Lean</summary>
