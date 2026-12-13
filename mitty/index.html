@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Mitty
-description: Explore Mitty’s research drafts, partial results and Lean-verified proofs in physics and mathematics.
+description: Explore Mitty’s results and Lean-verified proofs in physics and mathematics.
 repository: https://github.com/bendeguz06/mitty
 ---
 <article class="mitty">
@@ -11,7 +11,7 @@ repository: https://github.com/bendeguz06/mitty
   </header>
 
   {% assign drafts = site.mitty_results | where: 'candidate', true | sort: 'date' | reverse %}
-  {% assign results = site.mitty_results | where_exp: 'note', 'note.candidate != true' | sort: 'date' | reverse %}
+  {% assign results = site.mitty_results | where_exp: 'note', 'note.candidate != true' | where_exp: 'note', 'note.standalone != true' | sort: 'date' | reverse %}
   {% assign settled = 0 %}{% assign partial = 0 %}
   {% for result in results %}{% if result.partial %}{% assign partial = partial | plus: 1 %}{% else %}{% assign settled = settled | plus: 1 %}{% endif %}{% endfor %}
   <section class="results-overview" aria-labelledby="results">
@@ -23,13 +23,25 @@ repository: https://github.com/bendeguz06/mitty
     </div>
   </section>
 
+  {% assign standalone = site.mitty_results | where: 'standalone', true | sort: 'date' | reverse %}
+  {% for note in standalone %}
+    <section class="section" aria-labelledby="{{ note.anchor }}">
+      <div><h2 id="{{ note.anchor }}">Lean-verified results</h2><p class="meta"><time datetime="{{ note.date | date: '%Y-%m-%d' }}">{{ note.date | date: '%-d %B %Y' }}</time></p></div>
+      <div class="entries result-description">
+        <h3><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a></h3>
+        <p>{{ note.description | escape }}</p>
+        <p class="result-source"><a href="{{ note.url | relative_url }}#dilaton-proof">Dilaton proof</a> · <a href="{{ note.url | relative_url }}#lean-proof">Kerr proof</a> · <a href="{{ note.url | relative_url }}#checked">Verification details</a> · <a href="{{ note.url | relative_url }}#priority">Priority assessment</a></p>
+      </div>
+    </section>
+  {% endfor %}
+
   {% for draft in drafts %}
     <section class="section" aria-labelledby="{{ draft.anchor }}">
       <div><h2 id="{{ draft.anchor }}">Research draft</h2><p class="meta">{{ draft.draft_status | default: 'Unverified' | escape }} · <time datetime="{{ draft.date | date: '%Y-%m-%d' }}">{{ draft.date | date: '%-d %B %Y' }}</time></p></div>
       <div class="entries result-description">
         <h3><a href="{{ draft.url | relative_url }}">{{ draft.title | escape }}</a></h3>
         <p>{{ draft.description | escape }}</p>
-        <p class="result-source"><a href="{{ draft.url | relative_url }}">Read the note</a>{% if draft.anchor == 'entropy-bounds' %} · <a href="{{ draft.url | relative_url }}#dilaton-proof">Dilaton proof</a> · <a href="{{ draft.url | relative_url }}#lean-proof">Kerr proof</a>{% elsif draft.lean_proof %} · <a href="{{ draft.url | relative_url }}#lean-proof">Lean proofs</a>{% endif %}{% if draft.pdf %} · <a href="{{ draft.pdf | relative_url }}">Draft PDF</a>{% endif %} · <a href="{{ draft.url | relative_url }}#checked">What was checked</a></p>
+        <p class="result-source"><a href="{{ draft.url | relative_url }}">Read the note</a>{% if draft.lean_proof %} · <a href="{{ draft.url | relative_url }}#lean-proof">Lean proofs</a>{% endif %}{% if draft.pdf %} · <a href="{{ draft.pdf | relative_url }}">Draft PDF</a>{% endif %} · <a href="{{ draft.url | relative_url }}#checked">What was checked</a></p>
       </div>
     </section>
   {% endfor %}
