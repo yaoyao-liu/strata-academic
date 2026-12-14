@@ -1,7 +1,7 @@
 ---
 layout: default
 title: pral-nano
-description: A small Transformer learns from its own proof attempts to guide proof search in Hilbert-style propositional logic.
+description: A small Transformer that learns to find proofs.
 repository: https://github.com/bendeguz06/pral-nano
 body_class: pral-nano-page
 stylesheet: /assets/css/pral-nano.css
@@ -9,19 +9,35 @@ stylesheet: /assets/css/pral-nano.css
 <article class="pral-nano">
   <header>
     <h1>pral-nano</h1>
-    <p>A small Transformer learns from its own proof attempts. It ranks the next steps, and a symbolic verifier checks each proof.</p>
+    <p>A small Transformer that learns to find proofs.</p>
   </header>
+
+  <div id="root"></div>
 
   <section aria-labelledby="parameters">
     <h2 id="parameters">Default parameters</h2>
     <dl class="parameters">
+      <div><dt>Trainable parameters</dt><dd>90,436</dd></div>
       <div><dt>Encoder layers</dt><dd>2</dd></div>
-      <div><dt>Attention heads</dt><dd>2</dd></div>
-      <div><dt>Model width</dt><dd>32</dd></div>
+      <div><dt>Attention heads per layer</dt><dd>4</dd></div>
+      <div><dt>Model width</dt><dd>64</dd></div>
       <div><dt>Feedforward width</dt><dd>128</dd></div>
       <div><dt>Proof length limit</dt><dd>7 steps</dd></div>
-      <div><dt>Search budget</dt><dd>256 nodes</dd></div>
+      <div><dt>Search budget</dt><dd>256 expansions</dd></div>
     </dl>
+    <details class="parameter-details">
+      <summary>Training defaults</summary>
+      <dl class="parameters">
+        <div><dt>Initial random attempts</dt><dd>512</dd></div>
+        <div><dt>Model-guided rounds</dt><dd>10</dd></div>
+        <div><dt>Attempts per round</dt><dd>512</dd></div>
+        <div><dt>Epochs per round</dt><dd>1</dd></div>
+        <div><dt>Batch size</dt><dd>64</dd></div>
+        <div><dt>Optimizer</dt><dd>Adam</dd></div>
+        <div><dt>Learning rate</dt><dd>0.001</dd></div>
+        <div><dt>Random seed</dt><dd>0</dd></div>
+      </dl>
+    </details>
   </section>
 
   <section aria-labelledby="axioms">
@@ -48,3 +64,5 @@ stylesheet: /assets/css/pral-nano.css
     <p class="rule-math"><math displaystyle="true"><mfrac><mrow><mi>A</mi><mspace width="2em"/><mi>A</mi><mo>→</mo><mi>B</mi></mrow><mi>B</mi></mfrac></math></p>
   </section>
 </article>
+<noscript>Enable JavaScript to try the proof search in your browser.</noscript>
+<script type="module" src="{{ '/pral-nano/demo.js' | relative_url }}?v=59048574c406"></script>
