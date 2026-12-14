@@ -7,55 +7,34 @@ repository: https://github.com/bendeguz06/mitty
 <article class="mitty">
   <header class="intro">
     <h1>Mitty</h1>
-    <p class="bio">Solve physics with Claude Code.</p>
+    <p class="bio">Solve physics with Claude Code and Codex.</p>
   </header>
 
   {% assign drafts = site.mitty_results | where: 'candidate', true | sort: 'date' | reverse %}
   {% assign results = site.mitty_results | where_exp: 'note', 'note.candidate != true' | where_exp: 'note', 'note.standalone != true' | sort: 'date' | reverse %}
-  {% assign settled = 0 %}{% assign partial = 0 %}
-  {% for result in results %}{% if result.partial %}{% assign partial = partial | plus: 1 %}{% else %}{% assign settled = settled | plus: 1 %}{% endif %}{% endfor %}
+  {% assign complete = results | where_exp: 'note', 'note.partial != true' %}
+  {% assign partials = results | where: 'partial', true %}
   <section class="results-overview" aria-labelledby="results">
     <h2 id="results">Mitty’s research results</h2>
     <div class="totals">
-      <div><p class="total">{{ settled }}</p><h3>Problems settled</h3><p>The full claim was proved or disproved, and Lean’s kernel checked the proof.</p></div>
-      <div><p class="total">{{ partial }}</p><h3>Partial results</h3><p>The claim was checked by computer for small cases only. These problems are not settled.</p></div>
+      <div><p class="total">{{ complete.size }}</p><h3>Problems settled</h3><p>The full claim was proved or disproved, and Lean’s kernel checked the proof.</p></div>
+      <div><p class="total">{{ partials.size }}</p><h3>Partial results</h3><p>The claim was checked by computer for small cases only. These problems are not settled.</p></div>
       <div><p class="total">97</p><h3>Supporting lemmas</h3><p>Smaller statements Lean verified on the way to the settled results, kept for reuse in later proofs.</p></div>
     </div>
   </section>
 
   {% assign standalone = site.mitty_results | where: 'standalone', true | sort: 'date' | reverse %}
-  {% for note in standalone %}
-    <section class="section" aria-labelledby="{{ note.anchor }}">
-      <div><h2 id="{{ note.anchor }}">Lean-verified results</h2><p class="meta"><time datetime="{{ note.date | date: '%Y-%m-%d' }}">{{ note.date | date: '%-d %B %Y' }}</time></p></div>
-      <div class="entries result-description">
-        <h3><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a></h3>
-        <p>{{ note.description | escape }}</p>
-        <p class="result-source"><a href="{{ note.url | relative_url }}#dilaton-proof">Dilaton proof</a> · <a href="{{ note.url | relative_url }}#lean-proof">Kerr proof</a> · <a href="{{ note.url | relative_url }}#checked">Verification details</a> · <a href="{{ note.url | relative_url }}#priority">Priority assessment</a></p>
-      </div>
+  {% assign notes = standalone | concat: drafts | concat: complete | concat: partials %}
+  {% for note in notes %}
+    <section class="result-entry" aria-labelledby="{{ note.anchor }}">
+      <h2 id="{{ note.anchor }}"><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a></h2>
+      <p class="meta">
+        <time datetime="{{ note.date | date: '%Y-%m-%d' }}">{{ note.date | date: '%-d %B %Y' }}</time>
+        {% if note.candidate %} · {{ note.draft_status | default: 'Unverified draft' | escape }}{% endif %}
+        {% if note.lean_url %} · <a href="{{ note.lean_url }}">Lean formalization</a>{% endif %}
+      </p>
     </section>
   {% endfor %}
-
-  {% for draft in drafts %}
-    <section class="section" aria-labelledby="{{ draft.anchor }}">
-      <div><h2 id="{{ draft.anchor }}">Research draft</h2><p class="meta">{{ draft.draft_status | default: 'Unverified' | escape }} · <time datetime="{{ draft.date | date: '%Y-%m-%d' }}">{{ draft.date | date: '%-d %B %Y' }}</time></p></div>
-      <div class="entries result-description">
-        <h3><a href="{{ draft.url | relative_url }}">{{ draft.title | escape }}</a></h3>
-        <p>{{ draft.description | escape }}</p>
-        <p class="result-source"><a href="{{ draft.url | relative_url }}">Read the note</a>{% if draft.lean_proof %} · <a href="{{ draft.url | relative_url }}#lean-proof">Lean proofs</a>{% endif %}{% if draft.pdf %} · <a href="{{ draft.pdf | relative_url }}">Draft PDF</a>{% endif %} · <a href="{{ draft.url | relative_url }}#checked">What was checked</a></p>
-      </div>
-    </section>
-  {% endfor %}
-
-  {% for pass in (1..2) %}{% for result in results %}{% if pass == 1 and result.partial %}{% continue %}{% endif %}{% if pass == 2 and result.partial != true %}{% continue %}{% endif %}
-    <section class="section" aria-labelledby="{{ result.anchor }}">
-      <div><h2 id="{{ result.anchor }}">{{ result.short_title | default: result.title | escape }}</h2><p class="meta">{% if result.partial %}Partial result · {% endif %}<time datetime="{{ result.date | date: '%Y-%m-%d' }}">{{ result.date | date: '%-d %B %Y' }}</time></p></div>
-      <div class="entries result-description">
-        <h3><a href="{{ result.url | relative_url }}">{{ result.title | escape }}</a></h3>
-        <p>{{ result.description | escape }}</p>
-        <p class="result-source"><a href="{{ result.url | relative_url }}#problem">Read the derivation</a> · {% if result.partial %}<a href="{{ result.url | relative_url }}#checked">See what was checked</a>{% else %}<a href="{{ result.url | relative_url }}#lean-proof">Read the Lean proof</a>{% endif %}</p>
-      </div>
-    </section>
-  {% endfor %}{% endfor %}
 
   <section class="section" aria-labelledby="how">
     <h2 id="how">How it works</h2>

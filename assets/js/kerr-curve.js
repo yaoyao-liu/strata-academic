@@ -1,4 +1,4 @@
-// Numerical illustration of KerrPole.T and KerrPole.N in the Lean download.
+// Numerical illustration of KerrPole.T and KerrPole.N in the Lean formalization.
 (() => {
   const figure = document.getElementById('kerr-curve');
   const spin = document.getElementById('kerr-spin');

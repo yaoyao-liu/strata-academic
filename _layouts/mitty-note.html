@@ -1,23 +1,14 @@
 ---
 layout: default
 ---
-{% assign slug = page.path | split: '/' | last | split: '.' | first %}
-{% assign proof_file = slug | prepend: 'mitty-proofs/' | append: '.lean' %}
-{% assign show_proof = true %}
-{% if page.partial or page.candidate %}{% assign show_proof = page.lean_proof %}{% endif %}
-{% capture proof_code %}{% if show_proof %}{% include {{ proof_file }} %}{% endif %}{% endcapture %}
 <article class="mitty research-note">
   <header>
     <p class="meta"><a href="{{ '/mitty/' | relative_url }}">Mitty</a> · {% if page.result_status %}{{ page.result_status | escape }} · {% elsif page.candidate %}{{ page.draft_status | default: 'Unverified draft' | escape }} · {% endif %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%-d %B %Y' }}</time></p>
     <h1>{{ page.title | escape }}</h1>
+    {% if page.lean_url %}<p class="result-source" id="lean-proof"><a href="{{ page.lean_url }}">Lean formalization</a></p>{% endif %}
     <p class="abstract"><strong>Abstract.</strong> {{ page.description | escape }}</p>
   </header>
   <div class="result-description">
     {{ content }}
-    {% if show_proof %}<details class="lean-proof" id="lean-proof">
-      <summary>{{ page.proof_title | default: 'Read the Lean proof' | escape }}</summary>
-      <p><a href="{{ '/mitty/proofs/' | relative_url }}{{ slug }}.lean" download>Download proof (.lean)</a></p>
-      <pre><code>{{ proof_code | escape }}</code></pre>
-    </details>{% endif %}
   </div>
 </article>

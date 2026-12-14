@@ -92,12 +92,14 @@ p { margin: .65em 0 0; }
 .mitty .bio { font-size: clamp(1.5rem, 2.5vw, 2rem); }
 .mitty .result-description { font-size: clamp(1.15rem, 1.7vw, 1.35rem); line-height: 1.55; }
 .mitty .result-description math { font-family: math; }
-.mitty .result-source, .mitty .lean-proof { font-size: 1rem; }
+.mitty .result-entry { padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
+.mitty .result-entry h2 { font-size: clamp(1.3rem, 2.2vw, 1.65rem); line-height: 1.25; }
+.mitty .result-entry .meta { margin-top: .45rem; letter-spacing: normal; color: var(--muted); }
+.mitty .result-source { font-size: 1rem; }
 .mitty .result-source span { color: var(--muted); }
-.mitty .lean-proof summary { text-decoration: underline; text-underline-offset: .2em; }
 .mitty .results-overview { padding: clamp(2rem, 5vw, 4rem) 0; border-bottom: 1px solid var(--line); }
 .mitty .results-overview > h2 { margin-top: 0; }
-.mitty .totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1.5rem 2rem; margin: 1.5rem 0 2.5rem; }
+.mitty .totals { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1.5rem 2rem; margin: 1.5rem 0 0; }
 .mitty .totals > div { border-top: 2px solid var(--accent); padding-top: .75rem; }
 .mitty .totals .total { margin: 0; font-size: clamp(2.6rem, 5vw, 3.6rem); line-height: 1; color: var(--accent); font-variant-numeric: lining-nums tabular-nums; }
 .mitty .totals h3 { margin: .5rem 0 0; font-size: 1.1rem; }
@@ -110,9 +112,6 @@ p { margin: .65em 0 0; }
 .mitty li + li { margin-top: 1.6rem; }
 .mitty :not(pre) > code { overflow-wrap: anywhere; }
 .mitty pre { overflow-x: auto; padding: .75rem 1rem; background: #f3f1f4; font-size: .93rem; }
-.mitty .lean-proof { margin-top: 1rem; }
-.mitty .lean-proof summary { color: var(--accent); cursor: pointer; }
-.mitty .lean-proof pre { max-height: 30rem; }
 
 .research-note { max-width: 47rem; margin: clamp(2rem, 6vw, 5rem) auto; }
 .research-note h1 { margin: .8rem 0 1.25rem; font-size: clamp(2.45rem, 5vw, 4.2rem); }
@@ -124,12 +123,11 @@ p { margin: .65em 0 0; }
 .research-note .inline-math { white-space: nowrap; }
 .research-note .eq-number { font-variant-numeric: lining-nums tabular-nums; font-size: 1rem; color: var(--muted); }
 .research-note :target { scroll-margin-top: 1rem; }
-.research-note .lean-proof { margin: 1.5rem 0; }
 
 @media (min-width: 64rem) {
   body, .page-heading p, .article-intro, .prose, .mitty .result-description { font-size: 1.375rem; }
   .masthead nav, .section[aria-labelledby="abstract"] > p { font-size: 1.5rem; }
-  .meta, .contacts, .mitty pre, .mitty .result-source, .mitty .lean-proof,
+  .meta, .contacts, .mitty pre, .mitty .result-source,
   .research-note .eq-number { font-size: 1.125rem; }
   .research-note .abstract { font-size: 1.5rem; }
 }

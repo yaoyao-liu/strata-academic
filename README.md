@@ -5,7 +5,7 @@ Build the site with `bundle install` and `bundle exec jekyll build`. Use
 
 ## Mitty proofs and disproofs
 
-Add each research note to `_mitty_results/<slug>.html` with a title, description, date and unique homepage anchor. Jekyll generates its article at `/mitty/<slug>/`. Place its replayable Lean source at `_includes/mitty-proofs/<slug>.lean` and use the download wrapper in `mitty/proofs/myers-perry.lean` as the model for `mitty/proofs/<slug>.lean`. Both the article and download render the same source. The build fails if the article’s proof source is missing.
+Add each research note to `_mitty_results/<slug>.html` with a title, description, date and unique homepage anchor. Jekyll generates its article at `/mitty/<slug>/`. For a Lean result, set `lean_url` to a commit permalink in the Mitty GitHub repository. Link directly to the Lean file, or to the directory for a result with several proofs. The listing and article share this link. Omit it for results without a formalization.
 
 ## Cloudflare Pages
 

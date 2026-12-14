@@ -5,12 +5,12 @@ anchor: entropy-bounds
 date: 2026-12-13
 standalone: true
 result_status: Both bounds verified in Lean
-proof_title: Read the Kerr proofs in Lean
 pdf: /mitty/entropy-bounds-draft.pdf
+lean_url: https://github.com/bendeguz06/mitty/tree/f1c29ceeda39b03f43e0244a4a1a8e936c56f871/examples/algebra/entropy
 repository: https://github.com/bendeguz06/mitty
 ---
-{% assign source = page.repository | append: '/blob/5c51dfbebb69ea8eb18c92dd574170e45ed2ffbb/examples/algebra/entropy' %}
-<p class="result-source"><a href="#dilaton-proof">Dilaton proof</a> · <a href="#lean-proof">Kerr proof</a> · <a href="#checked">What Lean checked</a> · <a href="{{ page.pdf | relative_url }}">Draft PDF</a> · <a href="{{ '/mitty/kerr-poles.pdf' | relative_url }}">Heat-capacity poles PDF</a></p>
+{% assign source = page.lean_url | replace: '/tree/', '/blob/' %}
+<p class="result-source"><a id="dilaton-proof" href="{{ source }}/DilatonEntropy.lean">Dilaton proof</a> · <a href="{{ source }}/KerrEntropy.lean">Kerr proof</a> · <a href="#checked">What Lean checked</a> · <a href="{{ page.pdf | relative_url }}">Draft PDF</a> · <a href="{{ '/mitty/kerr-poles.pdf' | relative_url }}">Heat-capacity poles PDF</a></p>
 
 <p><strong>Verification.</strong> Lean 4.24.0 checked both inequalities, including their boundary cases. All 22 audited theorems passed. Independent source checks confirmed that the proofs cover both claims in the original preprint. <a href="#priority">Read the priority assessment</a>.</p>
 
@@ -74,10 +74,3 @@ repository: https://github.com/bendeguz06/mitty
 <p><strong>Kerr–de Sitter.</strong> Given the metric coefficients, the area law and the local Hawking temperature formula, Lean computes the entropy and temperature at a positive horizon radius with a positive radial derivative of the horizon polynomial. It also constructs a horizon for every allowed reduced state. The proofs cover Appendix C, Eq. (93), the three optimal coefficients, the single pole at fixed <i>J</i>, the derivative along a differentiable path at fixed <i>K</i> and the opposite signs above.</p>
 <p>The <a href="{{ source }}/README.md">offline replay</a> checks both proposed statements against the preprint formulas as transcribed and audits 22 declarations in Lean 4.24.0. Separate SymPy calculations check <a href="{{ source }}/verify.py">the thermodynamic identities</a> and <a href="{{ source }}/kerr_poles.py">the pole curves and their maximum separation</a>.</p>
 <p>The <a href="{{ source }}/draft.tex">manuscript</a> remains a draft. The <a href="{{ source }}/README.md#what-follows-from-the-published-formulas">priority assessment</a> left the full manuscript review incomplete. Mitty lists these two proofs separately from its settled problem count. The <a href="https://doi.org/10.1103/3hqz-45z5">journal version</a> was unavailable for comparison.</p>
-
-<details class="lean-proof" id="dilaton-proof">
-  <summary>Read the dilaton proofs in Lean</summary>
-  <p><a href="{{ '/mitty/proofs/dilaton-entropy.lean' | relative_url }}" download>Download proof (.lean)</a></p>
-  {% capture dilaton_code %}{% include mitty-proofs/dilaton-entropy.lean %}{% endcapture %}
-  <pre><code>{{ dilaton_code | escape }}</code></pre>
-</details>

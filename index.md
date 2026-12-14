@@ -10,13 +10,11 @@ bio: I'm 20, from Hungary, a first-year physics student at ETH Zürich and inter
 <div class="entries" markdown="1">
 ### [pral-nano]({{ '/pral-nano/' | relative_url }})
 <span class="meta">2026</span><br>
-A tiny self-supervised Transformer that learns Hilbert-style proofs from its own rollouts and guides search for <code>P -&gt; P</code>.<br>
-[Presentation &amp; walkthrough]({{ '/pral-nano/#presentation' | relative_url }}) · [Interactive proof]({{ '/pral-nano/#slide-06' | relative_url }}) · [GitHub](https://github.com/bendeguz06/pral-nano)
+A small Transformer that learns to find proofs.
 
 ### [Mitty]({{ '/mitty/' | relative_url }})
 <span class="meta">2026</span><br>
-Solve physics with Claude Code. Lean checks the proofs and counterexamples of settled problems.<br>
-[Two black hole entropy bounds verified in Lean]({{ '/mitty/entropy-bounds/' | relative_url }}) · [Dilaton proof]({{ '/mitty/entropy-bounds/#dilaton-proof' | relative_url }}) · [Kerr proof]({{ '/mitty/entropy-bounds/#lean-proof' | relative_url }})
+Solve physics with Claude Code and Codex.
 
 ### [Polya](https://github.com/Polya-gh/)
 <span class="meta">2026 · Discontinued</span><br>
