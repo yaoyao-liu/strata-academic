@@ -8,6 +8,11 @@ bio: I'm 20, from Hungary, a first-year physics student at ETH Zürich and inter
 {: #projects }
 
 <div class="entries" markdown="1">
+### [pral-nano]({{ '/pral-nano/' | relative_url }})
+<span class="meta">2026</span><br>
+A tiny self-supervised Transformer that learns Hilbert-style proofs from its own rollouts and guides search for <code>P -&gt; P</code>.<br>
+[Presentation &amp; walkthrough]({{ '/pral-nano/#presentation' | relative_url }}) · [Interactive proof]({{ '/pral-nano/#slide-06' | relative_url }}) · [GitHub](https://github.com/bendeguz06/pral-nano)
+
 ### [Mitty]({{ '/mitty/' | relative_url }})
 <span class="meta">2026</span><br>
 Solve physics with Claude Code. Lean checks the proofs and counterexamples of settled problems.<br>
