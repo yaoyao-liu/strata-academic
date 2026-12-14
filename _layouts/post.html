@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<article class="post">
+  <header>
+    <a href="{{ '/blog/' | relative_url }}">All posts</a>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="article-intro">{{ page.description | escape }}</p>{% endif %}
+    <time class="meta" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%d %B %Y" }}</time>
+  </header>
+  <div class="prose" id="post-body">{{ content }}</div>
+</article>
+<script defer src="{{ '/assets/vendor/katex/katex.min.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/vendor/katex/auto-render.min.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/post-math.js' | relative_url }}"></script>

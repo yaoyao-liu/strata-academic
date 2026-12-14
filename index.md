@@ -1,68 +1,54 @@
 ---
 layout: homepage
+bio: I'm 20, from Hungary, a first-year physics student at ETH Zürich and interested in automated systems.
 ---
 
-## Research Interests
+<section class="section" aria-labelledby="projects" markdown="1">
+## Projects
+{: #projects }
 
-- **Computer Vision:** image recognition, image generation, video captioning
-- **Machine Learning:** meta-learning, incremental learning, transfer learning
+<div class="entries" markdown="1">
+### [pral-nano]({{ '/pral-nano/' | relative_url }})
+<span class="meta">2026</span><br>
+A small Transformer that learns to find proofs.
 
-## News
+### [Mitty]({{ '/mitty/' | relative_url }})
+<span class="meta">2026</span><br>
+Solve physics with Claude Code and Codex.
 
-- **[Feb 2020]** Our paper about incremental learning is accepted to [CVPR 2020](http://cvpr2020.thecvf.com/).
-- **[Feb 2020]** We will host the [ACM Multimedia Asia 2020](https://mmasia2020.org/) conference in Singapore!
-- **[Sep 2019]** Our paper about few-shot learning is accepted to [NeurIPS 2019](https://nips.cc/Conferences/2019).
-- **[Mar 2019]** Our paper about few-shot learning is accepted to [CVPR 2019](http://cvpr2019.thecvf.com/).
+### [Polya](https://github.com/Polya-gh/)
+<span class="meta">2026 · Discontinued</span><br>
+A community-based problem-solving platform for students of mathematics and physics.
 
-## Publications
+### [Cellular Automata](https://github.com/bendeguz06/cellular-automata)
+<span class="meta">2026</span><br>
+Building cellular automaton hobby projects.
 
-- **Mnemonics Training: Multi-Class Incremental Learning without Forgetting**
-  <br>
-  **Yaoyao Liu**, Yuting Su, An-An Liu, Bernt Schiele, Qianru Sun
-  <br>
-  IEEE Conference on Computer Vision and Pattern Recognition. **CVPR 2020**.
-  <br>
-  [[PDF](https://arxiv.org/pdf/2002.10211.pdf)] [[Code](https://github.com/yaoyao-liu/mnemonics)] [[Project](https://mnemonics.yyliu.net/)] <strong><i style="color:#e74d3c">Oral Presentation</i></strong>
+### [VWA thesis]({{ '/assets/VWA_final.pdf' | relative_url }})
+<span class="meta">2024–26</span><br>
+*Die Eisriesen: Ein Blick auf Uranus und Neptun*
 
-- **Learning to Self-Train for Semi-Supervised Few-Shot Classification**
-  <br>
-  Xinzhe Li, Qianru Sun, **Yaoyao Liu**, Shibao Zheng, Qin Zhou, Tat-Seng Chua, Bernt Schiele
-  <br>
-  33rd Conference on Neural Information Processing Systems. **NeurIPS 2019**.
-  <br>
-  [[PDF](http://papers.nips.cc/paper/9216-learning-to-self-train-for-semi-supervised-few-shot-classification.pdf)] [[Code](https://github.com/xinzheli1217/learning-to-self-train)] [[Poster](https://people.mpi-inf.mpg.de/~yaliu/files/learning-to-self-train-poster.pdf)]
+### [Py3Molecule](https://github.com/bendeguz06/Py3Molecule)
+<span class="meta">2025</span><br>
+Interactive 3D visualization of molecules.
+</div>
+</section>
 
-- **Meta-Transfer Learning for Few-Shot Learning**
-  <br>
-  Qianru Sun\*, **Yaoyao Liu\***, Tat-Seng Chua, Bernt Schiele
-  <br>
-  IEEE Conference on Computer Vision and Pattern Recognition. **CVPR 2019**.
-  <br>
-  [[PDF](http://openaccess.thecvf.com/content_CVPR_2019/papers/Sun_Meta-Transfer_Learning_for_Few-Shot_Learning_CVPR_2019_paper.pdf)] [[Code](https://github.com/yaoyao-liu/meta-transfer-learning)] [[Project](https://mtl.yyliu.net/)] [[Poster](https://people.mpi-inf.mpg.de/~yaliu/files/meta-transfer-learning-poster.pdf)]
+<section class="section" aria-labelledby="selected-competitions" markdown="1">
+## Selected competitions
+{: #selected-competitions }
 
+<div class="entries" markdown="1">
+### Athletica Galactica Finalist
+Hungarian IOAA Qualifying Competition. Qualified for the finals in Budapest and did not attend.<br>
+[Certificate]({{ '/assets/athletica_galactica_certificate.png' | relative_url }}) · 2024/25
 
-## Selected Talks
+### PRAMUN XVII
+Represented the Republic of Korea in Disarmament 2.<br>
+Prague · 2025
 
-- **Learning to Self-Train for Semi-Supervised Few-Shot Classification**
-  <br>
-  NeurIPS Official Meetups
-  <br>
-  Beijing, China, December 2019 [[Slides](https://people.mpi-inf.mpg.de/~yaliu/files/learning-to-self-train-slides.pdf)]
-
-- **Multi-Class Incremental Learning**
-  <br>
-  School of Computer Science and Engineering, Nanyang Technological University
-  <br>
-  Singapore, July 2019 [[Slides](https://people.mpi-inf.mpg.de/~yaliu/files/multi-class-incremental-learning.pdf)]
-
-- **Meta-Transfer Learning for Few-Shot Learning**
-  <br>
-  School of Computing, National University of Singapore
-  <br>
-  Singapore, April 2019 [[Slides](https://people.mpi-inf.mpg.de/~yaliu/files/meta-transfer-learning-slides.pdf)]
-
-## Services
-
-- Co-organizer: [ACM MM Asia 2020](https://mmasia2020.org/).
-- Conference Reviewers: [NeurIPS 2020](https://neurips.cc/Conferences/2020), and [CVPR 2020](http://cvpr2020.thecvf.com/).
-- Journal Reviewers: [T-PAMI](https://ieeexplore.ieee.org/xpl/RecentIssue.jsp?punumber=34), and [IJCV](https://www.springer.com/journal/11263).
+### CanSat – ESERO Austria
+Can-sized satellite building competition.<br>
+[Aftermovie](https://www.youtube.com/watch?v=yM3BTNvkPlo&t) · Linz · 2024/25
+</div>
+</section>

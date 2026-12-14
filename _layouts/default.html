@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  {% if page.stylesheet %}<link rel="stylesheet" href="{{ page.stylesheet | relative_url }}">{% endif %}
+</head>
+<body{% if page.body_class %} class="{{ page.body_class | escape }}"{% endif %}>
+  {% capture site_body %}
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead frame">
+    <nav aria-label="Main navigation">
+      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Home</a>
+      <a href="{{ '/' | relative_url }}#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    {% if page.repository %}<a class="repo-link" href="{{ page.repository | escape }}">GitHub</a>{% endif %}
+  </header>
+  <main class="frame" id="main">{{ content }}</main>
+  <footer class="frame footer" id="contact">
+    <h2>Contact</h2>
+    <div class="contacts">
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <a href="{{ site.github_link }}">GitHub</a>
+      <a href="{{ site.linkedin }}">LinkedIn</a>
+      <a href="{{ site.youtube }}">YouTube</a>
+      <a href="{{ site.instagram }}">Instagram</a>
+      <a href="{{ site.reddit }}">Reddit</a>
+      <a href="{{ site.x }}">X</a>
+    </div>
+  </footer>
+  {% endcapture %}
+  {%- comment -%} Every link opens a new tab, except jumps within the same page. {%- endcomment -%}
+  {{ site_body | replace: '<a ', '<a target="_blank" rel="noopener" '
+     | replace: '<a target="_blank" rel="noopener" href="#', '<a href="#'
+     | replace: '<a target="_blank" rel="noopener" class="skip"', '<a class="skip"'
+     | replace: '<a target="_blank" rel="noopener" class="eq-number"', '<a class="eq-number"' }}
+  <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cd74fce990bc47c48477812638e701cb"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,0 +1,50 @@
+---
+layout: default
+title: pral-nano
+description: A small Transformer learns from its own proof attempts to guide proof search in Hilbert-style propositional logic.
+repository: https://github.com/bendeguz06/pral-nano
+body_class: pral-nano-page
+stylesheet: /assets/css/pral-nano.css
+---
+<article class="pral-nano">
+  <header>
+    <h1>pral-nano</h1>
+    <p>A small Transformer learns from its own proof attempts. It ranks the next steps, and a symbolic verifier checks each proof.</p>
+  </header>
+
+  <section aria-labelledby="parameters">
+    <h2 id="parameters">Default parameters</h2>
+    <dl class="parameters">
+      <div><dt>Encoder layers</dt><dd>2</dd></div>
+      <div><dt>Attention heads</dt><dd>2</dd></div>
+      <div><dt>Model width</dt><dd>32</dd></div>
+      <div><dt>Feedforward width</dt><dd>128</dd></div>
+      <div><dt>Proof length limit</dt><dd>7 steps</dd></div>
+      <div><dt>Search budget</dt><dd>256 nodes</dd></div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="axioms">
+    <h2 id="axioms">Hilbert axioms</h2>
+    <dl class="axioms">
+      <div>
+        <dt>Ax1</dt>
+        <dd><math><mi>A</mi><mo>→</mo><mrow><mo lspace="0" rspace="0">(</mo><mi>B</mi><mo>→</mo><mi>A</mi><mo lspace="0" rspace="0">)</mo></mrow></math></dd>
+      </div>
+      <div>
+        <dt>Ax2</dt>
+        <dd>
+          <math><mrow><mo lspace="0" rspace="0">(</mo><mi>A</mi><mo>→</mo><mrow><mo lspace="0" rspace="0">(</mo><mi>B</mi><mo>→</mo><mi>C</mi><mo lspace="0" rspace="0">)</mo></mrow><mo lspace="0" rspace="0">)</mo></mrow><mo>→</mo></math>
+          <math><mrow><mo lspace="0" rspace="0">(</mo><mrow><mo lspace="0" rspace="0">(</mo><mi>A</mi><mo>→</mo><mi>B</mi><mo lspace="0" rspace="0">)</mo></mrow><mo>→</mo><mrow><mo lspace="0" rspace="0">(</mo><mi>A</mi><mo>→</mo><mi>C</mi><mo lspace="0" rspace="0">)</mo></mrow><mo lspace="0" rspace="0">)</mo></mrow></math>
+        </dd>
+      </div>
+      <div>
+        <dt>Ax3</dt>
+        <dd><math><mrow><mo lspace="0" rspace="0">(</mo><mo>¬</mo><mi>A</mi><mo>→</mo><mo>¬</mo><mi>B</mi><mo lspace="0" rspace="0">)</mo></mrow><mo>→</mo><mrow><mo lspace="0" rspace="0">(</mo><mi>B</mi><mo>→</mo><mi>A</mi><mo lspace="0" rspace="0">)</mo></mrow></math></dd>
+      </div>
+    </dl>
+    <h3>Inference rule</h3>
+    <p class="rule"><abbr title="modus ponens">MP</abbr> (modus ponens)</p>
+    <p class="rule-math"><math displaystyle="true"><mfrac><mrow><mi>A</mi><mspace width="2em"/><mi>A</mi><mo>→</mo><mi>B</mi></mrow><mi>B</mi></mfrac></math></p>
+  </section>
+</article>
