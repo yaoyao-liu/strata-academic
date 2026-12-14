@@ -52,6 +52,8 @@
 .pral-nano math { font-family: math; }
 .pral-nano h3 { margin-top: 1.5rem; font-size: 1.3rem; }
 .pral-nano h3 + p { margin-top: .35rem; }
+.pral-nano .rule abbr { text-decoration: none; color: var(--accent); }
+.pral-nano .rule-math { margin: .6rem 0 0 2.75rem; font-size: clamp(1.15rem, 1.75vw, 1.4rem); }
 
 @media (max-width: 62rem) {
   .pral-nano-page .frame { width: min(90%, 42rem); }
