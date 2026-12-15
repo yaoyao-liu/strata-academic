@@ -36,7 +36,7 @@ Interactive 3D visualization of molecules.
 </section>
 
 <section class="section" aria-labelledby="selected-competitions" markdown="1">
-## Selected competitions
+## Some competitions
 {: #selected-competitions }
 
 <div class="entries" markdown="1">
