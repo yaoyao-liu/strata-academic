@@ -69,6 +69,7 @@
   .pral-nano { grid-template-columns: minmax(0, 1fr); }
   .pral-nano > section + section { border-top: 1px solid var(--line); }
 }
+.pral-nano > header p.paper { margin-top: .5rem; font-size: 1rem; color: var(--muted); }
 
 
 :root {
@@ -286,3 +287,4 @@ dialog { border: none; color: var(--ink); padding: 0; font-size: 1rem; line-heig
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+dialog:focus { outline: none; }
