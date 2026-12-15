@@ -146,5 +146,11 @@ p { margin: .65em 0 0; }
   figcaption { margin-top: .8rem; color: var(--muted); }
 }
 
-// pral-nano's About sections span the full width, stacked (lives here: the update script overwrites pral-nano.css)
+// pral-nano extras live here, since the update script overwrites pral-nano.css. About sections span the full width, stacked.
+.pral-nano-page .pral-nano { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) minmax(0, 3fr); column-gap: clamp(1.5rem, 3vw, 3rem); }
+.pral-nano .try ul { list-style: none; margin: 1.25rem 0 0; padding: 0; }
+.pral-nano .try li { padding-block: .55rem; }
+.pral-nano .try li + li { border-top: 1px solid var(--line); }
+.pral-nano .try code { font-size: .9em; }
+@media (max-width: 62rem) { .pral-nano-page .pral-nano { grid-template-columns: minmax(0, 1fr); } }
 .pral-nano > section.about { grid-column: 1 / -1; border-top: 1px solid var(--line); }
