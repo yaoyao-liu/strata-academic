@@ -8,27 +8,27 @@ bio: I'm 20, from Hungary, a first-year physics student at ETH Zürich and inter
 {: #projects }
 
 <div class="entries" markdown="1">
-### [pral-nano]({{ '/pral-nano/' | relative_url }})
+### <a class="project" href="{{ '/pral-nano/' | relative_url }}">pral-nano</a>
 <span class="meta">2026</span><br>
 A small Transformer that learns to find proofs.
 
-### [Mitty]({{ '/mitty/' | relative_url }})
+### <a class="project" href="{{ '/mitty/' | relative_url }}">Mitty</a>
 <span class="meta">2026</span><br>
 Solve physics with Claude Code and Codex.
 
-### [Polya](https://github.com/Polya-gh/)
+### <a class="project" href="https://github.com/Polya-gh/">Polya</a>
 <span class="meta">2026 · Discontinued</span><br>
 A community-based problem-solving platform for students of mathematics and physics.
 
-### [Cellular Automata](https://github.com/bendeguz06/cellular-automata)
+### <a class="project" href="https://github.com/bendeguz06/cellular-automata">Cellular Automata</a>
 <span class="meta">2026</span><br>
 Building cellular automaton hobby projects.
 
-### [VWA thesis]({{ '/assets/VWA_final.pdf' | relative_url }})
+### <a class="project" href="{{ '/assets/VWA_final.pdf' | relative_url }}">VWA thesis</a>
 <span class="meta">2024–26</span><br>
 *Die Eisriesen: Ein Blick auf Uranus und Neptun*
 
-### [Py3Molecule](https://github.com/bendeguz06/Py3Molecule)
+### <a class="project" href="https://github.com/bendeguz06/Py3Molecule">Py3Molecule</a>
 <span class="meta">2025</span><br>
 Interactive 3D visualization of molecules.
 </div>

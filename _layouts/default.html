@@ -24,21 +24,22 @@
   <footer class="frame footer" id="contact">
     <h2>Contact</h2>
     <div class="contacts">
-      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
       <a href="{{ site.github_link }}">GitHub</a>
+      <a href="{{ site.x }}">X</a>
+      <a href="{{ site.instagram }}">Instagram</a>
       <a href="{{ site.linkedin }}">LinkedIn</a>
       <a href="{{ site.youtube }}">YouTube</a>
-      <a href="{{ site.instagram }}">Instagram</a>
       <a href="{{ site.reddit }}">Reddit</a>
-      <a href="{{ site.x }}">X</a>
+      <a href="mailto:{{ site.email }}">{{ site.email }}</a>
     </div>
   </footer>
   {% endcapture %}
-  {%- comment -%} Every link opens a new tab, except jumps within the same page. {%- endcomment -%}
+  {%- comment -%} Every link opens a new tab, except jumps within the same page and project entries. {%- endcomment -%}
   {{ site_body | replace: '<a ', '<a target="_blank" rel="noopener" '
      | replace: '<a target="_blank" rel="noopener" href="#', '<a href="#'
      | replace: '<a target="_blank" rel="noopener" class="skip"', '<a class="skip"'
-     | replace: '<a target="_blank" rel="noopener" class="eq-number"', '<a class="eq-number"' }}
+     | replace: '<a target="_blank" rel="noopener" class="eq-number"', '<a class="eq-number"'
+     | replace: '<a target="_blank" rel="noopener" class="project"', '<a class="project"' }}
   <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cd74fce990bc47c48477812638e701cb"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
