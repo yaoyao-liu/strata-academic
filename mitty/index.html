@@ -39,12 +39,19 @@ repository: https://github.com/bendeguz06/mitty
   <section class="section" aria-labelledby="how">
     <h2 id="how">How it works</h2>
     <div class="entries">
-      <p>Give Claude Code a conjecture from a physics paper: a plain statement, a URL or an arXiv id. The session plans, dispatches subagents and keeps a ledger. It never does the mathematics itself.</p>
+      <p>Mitty runs in two setups, and both lead to the same result: a claim checked against its source and verified by Lean.</p>
+      <p><strong>On Claude Code (<code>main</code>).</strong> Give Claude Code a conjecture from a physics paper: a plain statement, a URL or an arXiv id. The session plans, sends work to subagents and keeps a ledger. It never does the mathematics itself.</p>
+      <p><strong>On Codex (<code>codex-experimental</code>).</strong> Give Codex the same kind of input, either with <code>mitty attack</code> in the terminal or with <code>$mitty attack</code> inside a Codex session. Mitty first does all the work it can locally: it ranks the queue, finds related results and checks the algebra exactly with SymPy. None of this uses any of your Codex allowance. Live work only starts when you choose a mode:</p>
+      <ul>
+        <li><strong>Economical mode</strong> makes one Codex turn for a combined literature search and proof attempt. Its output stays an unverified draft.</li>
+        <li><strong>Publication mode</strong> runs the full pipeline below, then builds a PDF of the paper.</li>
+      </ul>
+      <p>Every live run stays under the token ceilings you set. A handoff file records where the work stopped, so the next session continues from there.</p>
       <ol>
         <li><h3>Intake and literature check</h3><p>A scout records the verbatim statement and its source. A literature checker searches arXiv, Scholar, zbMATH and forward citations, and stops any problem that is already solved.</p></li>
         <li><h3>Formalize and freeze</h3><p>A formalizer writes the claim as a Lean statement over Physlib and Mathlib, with each physical assumption, such as positive mass or a sub-extremal horizon, as an explicit hypothesis. A separate reviewer compares it with the original text, and the reviewed statement is frozen under a fingerprint.</p></li>
         <li><h3>Solve</h3><p>A computer agent explores small cases, numerics and counterexamples. Up to three solvers try different strategies without seeing each other’s work, and a fresh critic finds each attempt’s weakest step.</p></li>
-        <li><h3>Verify and record</h3><p>A claimed result must pass a fidelity check against the source, a novelty re-check, three adversarial verifiers and Lean’s kernel on the frozen statement. Only then is it marked settled. Special cases stay partial.</p></li>
+        <li><h3>Verify and record</h3><p>A claimed result must pass a fidelity check against the source, a novelty re-check, three adversarial verifiers and Lean’s kernel on the frozen statement. Only then is it marked settled. Special cases stay partial.</p><p>On Codex, the Lean step is optional and runs with <code>mitty formalize</code>. A result that skips it is never listed here as settled: every settled result on this page was checked by Lean’s kernel.</p></li>
       </ol>
     </div>
   </section>
@@ -75,6 +82,18 @@ python3 -m mitty research --store .mitty/demo/research.sqlite3 show empty-payloa
         <pre><code>claude
 /attack "&lt;a conjecture, URL or arXiv id&gt;"</code></pre>
         <p><a href="{{ page.repository }}#the-pipeline">The full pipeline in the README</a></p>
+      </li>
+      <li><h3>Or run it on Codex</h3>
+        <p>Install <a href="https://developers.openai.com/codex">Codex CLI</a> and sign in with your ChatGPT account. Switch to the Codex branch and build the tools. Local commands make no Codex calls.</p>
+        <pre><code>codex login
+git switch codex-experimental
+./setup.sh
+source .venv/bin/activate
+mitty hunt --mode local --limit 3</code></pre>
+        <p>To work interactively, open a Codex session from the checkout. Inside it, <code>$mitty attack</code>, <code>$mitty hunt</code>, <code>$mitty resume</code> and <code>$mitty publish</code> do the same jobs as the terminal commands. Add <code>--mode economical</code> or <code>--mode publication</code> and a <code>--budget</code> to the terminal commands to spend allowance.</p>
+        <pre><code>mitty session resume
+mitty attack - --slug my-problem --mode publication --budget 250000 &lt; statement.md</code></pre>
+        <p><a href="{{ page.repository }}/tree/codex-experimental#readme">The Codex README</a></p>
       </li>
     </ol></div>
   </section>

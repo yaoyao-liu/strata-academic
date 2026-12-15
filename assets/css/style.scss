@@ -110,6 +110,8 @@ p { margin: .65em 0 0; }
 .mitty dd { margin: 0; font-size: 1.35rem; font-variant-numeric: lining-nums tabular-nums; }
 .mitty ol { margin: 0; padding-left: 1.6rem; }
 .mitty li + li { margin-top: 1.6rem; }
+.mitty ul { margin: .5em 0 0; padding-left: 1.6rem; }
+.mitty ul li + li { margin-top: .4em; }
 .mitty :not(pre) > code { overflow-wrap: anywhere; }
 .mitty pre { overflow-x: auto; padding: .75rem 1rem; background: #f3f1f4; font-size: .93rem; }
 
