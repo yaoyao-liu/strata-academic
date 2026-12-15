@@ -10,7 +10,7 @@ bio: I'm 20, from Hungary, a first-year physics student at ETH Zürich and inter
 <div class="entries" markdown="1">
 ### <a class="project" href="{{ '/pral-nano/' | relative_url }}">pral-nano</a>
 <span class="meta">2026</span><br>
-A small Transformer that learns to find proofs.
+a (very) small self-supervised agent for theorem discovery in propositional logic
 
 ### <a class="project" href="{{ '/mitty/' | relative_url }}">Mitty</a>
 <span class="meta">2026</span><br>
