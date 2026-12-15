@@ -153,6 +153,5 @@ p { margin: .65em 0 0; }
 .pral-nano .try li { padding-block: .55rem; font-family: math; font-size: clamp(.95rem, 1.4vw, 1.15rem); white-space: nowrap; }
 @media (max-width: 62rem) { .pral-nano-page .pral-nano { grid-template-columns: minmax(0, 1fr); } }
 .pral-nano > section.about { grid-column: 1 / -1; border-top: 1px solid var(--line); }
-// pral-nano axioms and MP rule: same upright letters and size as Try these out.
-.pral-nano mi { text-transform: none; font-style: normal; }
+// pral-nano axioms and MP rule: same size as Try these out (upright letters come from mathvariant in the page).
 .pral-nano .axioms dd, .pral-nano .rule-math { font-size: clamp(.95rem, 1.4vw, 1.15rem); }
