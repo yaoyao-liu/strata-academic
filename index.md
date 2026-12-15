@@ -20,13 +20,14 @@ Solve physics with Claude Code and Codex.
 <span class="meta">2026 · Discontinued</span><br>
 A community-based problem-solving platform for students of mathematics and physics.
 
-### <a class="project" href="https://github.com/bendeguz06/cellular-automata">Cellular Automata</a>
+### <a class="project" href="https://github.com/bendeguz06/cellular-automata">Cellular Automata</a> (very bad)
 <span class="meta">2026</span><br>
 Building cellular automaton hobby projects.
 
-### <a class="project" href="{{ '/assets/VWA_final.pdf' | relative_url }}">VWA thesis</a>
+### <a class="project" href="{{ '/assets/VWA_final.pdf' | relative_url }}">VWA thesis</a> (pre-scientific thesis)
 <span class="meta">2024–26</span><br>
-*Die Eisriesen: Ein Blick auf Uranus und Neptun*
+*Die Eisriesen: Ein Blick auf Uranus und Neptun*<br>
+EN: *The Ice Giants: A Look at Uranus and Neptune*
 
 ### <a class="project" href="https://github.com/bendeguz06/Py3Molecule">Py3Molecule</a>
 <span class="meta">2025</span><br>
