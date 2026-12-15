@@ -1,0 +1,42 @@
+#!/usr/bin/env ruby
+# Embed a local pral-nano build in the site's shared Jekyll layout.
+require "fileutils"
+require "digest"
+require "tmpdir"
+
+frontend = File.join(File.expand_path(ARGV.fetch(0)), "frontend")
+Dir.chdir(File.expand_path("..", __dir__))
+Dir.mktmpdir("pral-site") do |out|
+  system({"VITE_ENGINE" => "browser"}, "npm", "run", "build", "--",
+         "--base=/pral-nano/", "--outDir", out, chdir: frontend, exception: true)
+  html = File.read(File.join(out, "index.html"))
+  article = html[/<article class="pral-nano">.*?<\/article>/m]
+  article = article&.gsub("<mi>", '<mi mathvariant="normal">') # upright letters, like Try these out
+  bundle = Dir[File.join(out, "assets", "*.js")]
+  abort "Unexpected Vite output" unless article && bundle.size == 1
+  # The What is it / How it works text lives only on this site, in _includes/pral-nano-about.html.
+  js = File.binread(bundle.first)
+  abort "Expected the in-browser proof engine" if js.include?("localhost:8000") || !js.include?("model/policy.bin")
+
+  # Reuse the site's existing navigation, footer and Raleway font.
+  layout = File.read(File.join(frontend, "src/site.css"))
+  styles = File.read(File.join(frontend, "src/styles.css"))
+  css = styles.sub('@import "./site.css";') { layout[layout.index(".pral-nano {")..] }
+  File.write("assets/css/pral-nano.css", css)
+  FileUtils.cp_r(File.join(out, "model"), "pral-nano/")
+  File.binwrite("pral-nano/demo.js", js)
+  version = Digest::SHA256.hexdigest(js)[0, 12]
+  File.write("pral-nano/index.html", <<~PAGE)
+    ---
+    layout: default
+    title: pral-nano
+    description: #{html[/<meta name="description" content="([^"]+)"/, 1]}
+    repository: https://github.com/bendeguz06/pral-nano
+    body_class: pral-nano-page
+    stylesheet: /assets/css/pral-nano.css
+    ---
+    #{article.sub(%r{</article>\z}, "\n  {% include pral-nano-about.html %}\n</article>")}
+    <noscript>Enable JavaScript to try the proof search in your browser.</noscript>
+    <script type="module" src="{{ '/pral-nano/demo.js' | relative_url }}?v=#{version}"></script>
+  PAGE
+end

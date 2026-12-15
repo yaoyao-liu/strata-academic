@@ -1,0 +1,167 @@
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="utf-8">
+        <style>
+            body { margin: 0; padding: 0; overflow: hidden; background-color: #1e1e1e; }
+            .node { cursor: move; }
+            .link { stroke: #999; stroke-opacity: 0.6; }
+            text { font-family: Arial, sans-serif; font-size: 12px; pointer-events: none; fill: #fff; }
+            svg { width: 100vw; height: 100vh; }
+        </style>
+    </head>
+    <body>
+        <div id="graph"></div>
+        <script src="https://d3js.org/d3.v5.min.js"></script>
+        <script>
+            var nodes = [{"id": "ai.md", "label": "Ai", "link_count": 1, "color": "#7f7f7f"}, {"id": "astronomy.md", "label": "Astronomy", "link_count": 3, "color": "#7f7f7f"}, {"id": "astrophyiscs.md", "label": "Astrophyiscs", "link_count": 2, "color": "#7f7f7f"}, {"id": "biology.md", "label": "Biology", "link_count": 1, "color": "#7f7f7f"}, {"id": "calculus.md", "label": "Calculus", "link_count": 3, "color": "#7f7f7f"}, {"id": "chemistry.md", "label": "Chemistry", "link_count": 1, "color": "#7f7f7f"}, {"id": "cross product.md", "label": "Cross product", "link_count": 3, "color": "#7f7f7f"}, {"id": "derivative rules.md", "label": "Derivative rules", "link_count": 1, "color": "#7f7f7f"}, {"id": "linear algebra.md", "label": "Linear algebra", "link_count": 2, "color": "#7f7f7f"}, {"id": "mathematics.md", "label": "Mathematics", "link_count": 3, "color": "#7f7f7f"}, {"id": "nuclear physics.md", "label": "Nuclear physics", "link_count": 3, "color": "#7f7f7f"}, {"id": "particle physics.md", "label": "Particle physics", "link_count": 1, "color": "#7f7f7f"}, {"id": "physics.md", "label": "Physics", "link_count": 7, "color": "#7f7f7f"}, {"id": "quantum mechanics.md", "label": "Quantum mechanics", "link_count": 1, "color": "#7f7f7f"}, {"id": "quantum physics.md", "label": "Quantum physics", "link_count": 2, "color": "#7f7f7f"}, {"id": "radioactive decay.md", "label": "Radioactive decay", "link_count": 7, "color": "#7f7f7f"}, {"id": "segr\u00e8 chart.md", "label": "Segr\u00e8 chart", "link_count": 5, "color": "#7f7f7f"}, {"id": "genesis.md", "label": "Genesis", "link_count": 6, "color": "#7f7f7f"}, {"id": "todo.md", "label": "Todo", "link_count": 0, "color": "#7f7f7f"}, {"id": "sociology.md", "label": "Sociology", "link_count": 3, "color": "#7f7f7f"}, {"id": "matthew effect.md", "label": "Matthew effect", "link_count": 1, "color": "#7f7f7f"}, {"id": "alpha decay.md", "label": "Alpha decay", "link_count": 2, "color": "#7f7f7f"}, {"id": "gamma decay.md", "label": "Gamma decay", "link_count": 2, "color": "#7f7f7f"}, {"id": "beta minus decay.md", "label": "Beta minus decay", "link_count": 1, "color": "#7f7f7f"}, {"id": "beta plus decay.md", "label": "Beta plus decay", "link_count": 1, "color": "#7f7f7f"}, {"id": "beta decay.md", "label": "Beta decay", "link_count": 4, "color": "#7f7f7f"}, {"id": "sociofugal & sociopetal seating.md", "label": "Sociofugal & sociopetal seating", "link_count": 3, "color": "#7f7f7f"}, {"id": "zonal spherical harmonics.md", "label": "Zonal spherical harmonics", "link_count": 11, "color": "#7f7f7f"}, {"id": "uranus.md", "label": "Uranus", "link_count": 1, "color": "#7f7f7f"}, {"id": "neptune.md", "label": "Neptune", "link_count": 1, "color": "#7f7f7f"}, {"id": "gauss's law for gravity.md", "label": "Gauss's law for gravity", "link_count": 1, "color": "#7f7f7f"}, {"id": "scalar potential.md", "label": "Scalar potential", "link_count": 1, "color": "#7f7f7f"}, {"id": "laplace's equation.md", "label": "Laplace's equation", "link_count": 1, "color": "#7f7f7f"}, {"id": "colatitude.md", "label": "Colatitude", "link_count": 1, "color": "#7f7f7f"}, {"id": "zonal harmonic coefficients.md", "label": "Zonal harmonic coefficients", "link_count": 1, "color": "#7f7f7f"}, {"id": "legendre polynomials.md", "label": "Legendre polynomials", "link_count": 1, "color": "#7f7f7f"}, {"id": "angular velocity.md", "label": "Angular velocity", "link_count": 1, "color": "#7f7f7f"}, {"id": "centrifugal potential.md", "label": "Centrifugal potential", "link_count": 1, "color": "#7f7f7f"}, {"id": "gravitational potential.md", "label": "Gravitational potential", "link_count": 1, "color": "#7f7f7f"}, {"id": "conservative vector field.md", "label": "Conservative vector field", "link_count": 7, "color": "#7f7f7f"}, {"id": "vector calculus.md", "label": "Vector calculus", "link_count": 2, "color": "#7f7f7f"}, {"id": "gradient.md", "label": "Gradient", "link_count": 1, "color": "#7f7f7f"}, {"id": "vector field.md", "label": "Vector field", "link_count": 1, "color": "#7f7f7f"}, {"id": "scalar field.md", "label": "Scalar field", "link_count": 1, "color": "#7f7f7f"}, {"id": "line integral.md", "label": "Line integral", "link_count": 1, "color": "#7f7f7f"}, {"id": "curl.md", "label": "Curl", "link_count": 1, "color": "#7f7f7f"}, {"id": "thermodynamics.md", "label": "Thermodynamics", "link_count": 1, "color": "#7f7f7f"}, {"id": "note template.md", "label": "Note template", "link_count": 1, "color": "#7f7f7f"}];
+            var links = [{"source": "ai.md", "target": "genesis.md"}, {"source": "astronomy.md", "target": "physics.md"}, {"source": "astrophyiscs.md", "target": "physics.md"}, {"source": "biology.md", "target": "genesis.md"}, {"source": "calculus.md", "target": "mathematics.md"}, {"source": "chemistry.md", "target": "genesis.md"}, {"source": "cross product.md", "target": "linear algebra.md"}, {"source": "derivative rules.md", "target": "calculus.md"}, {"source": "linear algebra.md", "target": "mathematics.md"}, {"source": "mathematics.md", "target": "genesis.md"}, {"source": "nuclear physics.md", "target": "physics.md"}, {"source": "particle physics.md", "target": "physics.md"}, {"source": "physics.md", "target": "genesis.md"}, {"source": "quantum mechanics.md", "target": "quantum physics.md"}, {"source": "quantum physics.md", "target": "physics.md"}, {"source": "radioactive decay.md", "target": "alpha decay.md"}, {"source": "radioactive decay.md", "target": "beta decay.md"}, {"source": "radioactive decay.md", "target": "gamma decay.md"}, {"source": "radioactive decay.md", "target": "nuclear physics.md"}, {"source": "segr\u00e8 chart.md", "target": "nuclear physics.md"}, {"source": "sociology.md", "target": "genesis.md"}, {"source": "matthew effect.md", "target": "sociology.md"}, {"source": "alpha decay.md", "target": "radioactive decay.md"}, {"source": "gamma decay.md", "target": "radioactive decay.md"}, {"source": "beta minus decay.md", "target": "beta decay.md"}, {"source": "beta plus decay.md", "target": "beta decay.md"}, {"source": "beta decay.md", "target": "radioactive decay.md"}, {"source": "sociofugal & sociopetal seating.md", "target": "sociology.md"}, {"source": "zonal spherical harmonics.md", "target": "gauss's law for gravity.md"}, {"source": "zonal spherical harmonics.md", "target": "conservative vector field.md"}, {"source": "zonal spherical harmonics.md", "target": "scalar potential.md"}, {"source": "zonal spherical harmonics.md", "target": "laplace's equation.md"}, {"source": "zonal spherical harmonics.md", "target": "gravitational potential.md"}, {"source": "zonal spherical harmonics.md", "target": "centrifugal potential.md"}, {"source": "zonal spherical harmonics.md", "target": "colatitude.md"}, {"source": "zonal spherical harmonics.md", "target": "zonal harmonic coefficients.md"}, {"source": "zonal spherical harmonics.md", "target": "legendre polynomials.md"}, {"source": "zonal spherical harmonics.md", "target": "angular velocity.md"}, {"source": "zonal spherical harmonics.md", "target": "astrophyiscs.md"}, {"source": "uranus.md", "target": "astronomy.md"}, {"source": "neptune.md", "target": "astronomy.md"}, {"source": "conservative vector field.md", "target": "vector field.md"}, {"source": "conservative vector field.md", "target": "gradient.md"}, {"source": "conservative vector field.md", "target": "scalar field.md"}, {"source": "conservative vector field.md", "target": "line integral.md"}, {"source": "conservative vector field.md", "target": "curl.md"}, {"source": "conservative vector field.md", "target": "vector calculus.md"}, {"source": "vector calculus.md", "target": "calculus.md"}, {"source": "thermodynamics.md", "target": "physics.md"}];
+            var colorGroups = [{"query": "tag:#physics/nuclear  ", "color": "#39a300"}, {"query": "tag:#physics/quantummechanics  ", "color": "#ff0000"}, {"query": "tag:#mathematics  ", "color": "#004cff"}];
+
+            var width = window.innerWidth;
+            var height = window.innerHeight;
+
+            var svg = d3.select("#graph")
+                .append("svg")
+                .attr("width", width)
+                .attr("height", height);
+
+            var g = svg.append("g");
+
+            var zoom = d3.zoom()
+                .scaleExtent([0.1, 4])
+                .on("zoom", zoomed);
+
+            svg.call(zoom);
+
+            function zoomed() {
+                g.attr("transform", d3.event.transform);
+            }
+
+            function customForce(alpha) {
+                const centerX = width / 2;
+                const centerY = height / 2;
+                const strength = 0.05;
+
+                for (let i = 0; i < nodes.length; i++) {
+                    const node = nodes[i];
+                    node.vx += (centerX - node.x) * strength * alpha;
+                    node.vy += (centerY - node.y) * strength * alpha;
+                }
+            }
+
+            var simulation = d3.forceSimulation(nodes)
+                .force("link", d3.forceLink(links).id(d => d.id).distance(d => {
+                    const sourceLinks = links.filter(link => link.source.id === d.source.id || link.target.id === d.source.id).length;
+                    const targetLinks = links.filter(link => link.source.id === d.target.id || link.target.id === d.target.id).length;
+                    return Math.min(150, Math.max(50, (sourceLinks + targetLinks) * 10));
+                }))
+                .force("charge", d3.forceManyBody().strength(-300))
+                .force("center", d3.forceCenter(width / 2, height / 2))
+                .force("custom", customForce)
+                .force("collision", labelCollision())
+                .alphaDecay(0.02)
+                .alphaMin(0.001)
+                .on("tick", ticked);
+
+            var link = g.append("g")
+                .attr("class", "links")
+                .selectAll("line")
+                .data(links)
+                .enter().append("line")
+                .attr("class", "link");
+
+            var node = g.append("g")
+                .attr("class", "nodes")
+                .selectAll("circle")
+                .data(nodes)
+                .enter().append("circle")
+                .attr("class", "node")
+                .attr("r", function(d) {
+                    var radius = 5 + Math.sqrt(d.link_count);
+                    return radius;
+                })
+                .attr("fill", function(d) {
+                    return d.color;
+                })
+                .call(d3.drag()
+                    .on("start", dragstarted)
+                    .on("drag", dragged)
+                    .on("end", dragended));
+
+            var text = g.append("g")
+                .attr("class", "texts")
+                .selectAll("text")
+                .data(nodes)
+                .enter().append("text")
+                .attr("x", 8)
+                .attr("y", ".31em")
+                .text(d => d.label);
+
+            function ticked() {
+                link
+                    .attr("x1", d => d.source.x)
+                    .attr("y1", d => d.source.y)
+                    .attr("x2", d => d.target.x)
+                    .attr("y2", d => d.target.y);
+
+                node
+                    .attr("cx", d => d.x)
+                    .attr("cy", d => d.y);
+
+                text
+                    .attr("x", d => d.x + 8)
+                    .attr("y", d => d.y + 3);
+            }
+
+            function dragstarted(d) {
+                if (!d3.event.active) simulation.alphaTarget(0.3).restart();
+                d.fx = d.x;
+                d.fy = d.y;
+            }
+
+            function dragged(d) {
+                d.fx = d3.event.x;
+                d.fy = d3.event.y;
+            }
+
+            function dragended(d) {
+                if (!d3.event.active) simulation.alphaTarget(0);
+                d.fx = null;
+                d.fy = null;
+            }
+
+            function labelCollision() {
+                var alpha = 0.5;
+                return function() {
+                    for (var i = 0; i < nodes.length; i++) {
+                        for (var j = i + 1; j < nodes.length; j++) {
+                            var nodeA = nodes[i];
+                            var nodeB = nodes[j];
+                            if (nodeA === nodeB) continue;
+
+                            var dx = nodeA.x - nodeB.x;
+                            var dy = nodeA.y - nodeB.y;
+                            var distance = Math.sqrt(dx * dx + dy * dy);
+                            var minDistance = 20;
+
+                            if (distance < minDistance) {
+                                var moveFactor = (minDistance - distance) / distance * alpha;
+                                var mx = dx * moveFactor;
+                                var my = dy * moveFactor;
+                                nodeA.x += mx;
+                                nodeA.y += my;
+                                nodeB.x -= mx;
+                                nodeB.y -= my;
+                            }
+                        }
+                    }
+                };
+            }
+
+        </script>
+        <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "cd74fce990bc47c48477812638e701cb"}'></script><!-- End Cloudflare Web Analytics -->
+    </body>
+    </html>
+    

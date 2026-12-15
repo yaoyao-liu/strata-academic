@@ -1,0 +1,112 @@
+---
+layout: default
+title: Mitty
+description: Explore Mitty’s results and Lean-verified proofs in physics and mathematics.
+repository: https://github.com/bendeguz06/mitty
+---
+<article class="mitty">
+  <header class="intro">
+    <h1>Mitty</h1>
+    <p class="bio">Solve physics with Claude Code and Codex.</p>
+  </header>
+
+  {% assign drafts = site.mitty_results | where: 'candidate', true | sort: 'date' | reverse %}
+  {% assign results = site.mitty_results | where_exp: 'note', 'note.candidate != true' | where_exp: 'note', 'note.standalone != true' | sort: 'date' | reverse %}
+  {% assign complete = results | where_exp: 'note', 'note.partial != true' %}
+  {% assign partials = results | where: 'partial', true %}
+  <section class="results-overview" aria-labelledby="results">
+    <h2 id="results">Mitty’s research results</h2>
+    <div class="totals">
+      <div><p class="total">{{ complete.size }}</p><h3>Problems settled</h3><p>The full claim was proved or disproved, and Lean’s kernel checked the proof.</p></div>
+      <div><p class="total">{{ partials.size }}</p><h3>Partial results</h3><p>The claim was checked by computer for small cases only. These problems are not settled.</p></div>
+      <div><p class="total">97</p><h3>Supporting lemmas</h3><p>Smaller statements Lean verified on the way to the settled results, kept for reuse in later proofs.</p></div>
+    </div>
+  </section>
+
+  {% assign standalone = site.mitty_results | where: 'standalone', true | sort: 'date' | reverse %}
+  {% assign notes = standalone | concat: drafts | concat: complete | concat: partials %}
+  {% for note in notes %}
+    <section class="result-entry" aria-labelledby="{{ note.anchor }}">
+      <h2 id="{{ note.anchor }}"><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a></h2>
+      <p class="meta">
+        <time datetime="{{ note.date | date: '%Y-%m-%d' }}">{{ note.date | date: '%-d %B %Y' }}</time>
+        {% if note.candidate %} · {{ note.draft_status | default: 'Unverified draft' | escape }}{% endif %}
+        {% if note.lean_url %} · <a href="{{ note.lean_url }}">Lean formalization</a>{% endif %}
+      </p>
+    </section>
+  {% endfor %}
+
+  <section class="section" aria-labelledby="how">
+    <h2 id="how">How it works</h2>
+    <div class="entries">
+      <p>Mitty runs in two setups, and both lead to the same result: a claim checked against its source and verified by Lean.</p>
+      <p><strong>On Claude Code (<code>main</code>).</strong> Give Claude Code a conjecture from a physics paper: a plain statement, a URL or an arXiv id. The session plans, sends work to subagents and keeps a ledger. It never does the mathematics itself.</p>
+      <p><strong>On Codex (<code>codex-experimental</code>).</strong> Give Codex the same kind of input, either with <code>mitty attack</code> in the terminal or with <code>$mitty attack</code> inside a Codex session. Mitty first does all the work it can locally: it ranks the queue, finds related results and checks the algebra exactly with SymPy. None of this uses any of your Codex allowance. Live work only starts when you choose a mode:</p>
+      <ul>
+        <li><strong>Economical mode</strong> makes one Codex turn for a combined literature search and proof attempt. Its output stays an unverified draft.</li>
+        <li><strong>Publication mode</strong> runs the full pipeline below, then builds a PDF of the paper.</li>
+      </ul>
+      <p>Every live run stays under the token ceilings you set. A handoff file records where the work stopped, so the next session continues from there.</p>
+      <ol>
+        <li><h3>Intake and literature check</h3><p>A scout records the verbatim statement and its source. A literature checker searches arXiv, Scholar, zbMATH and forward citations, and stops any problem that is already solved.</p></li>
+        <li><h3>Formalize and freeze</h3><p>A formalizer writes the claim as a Lean statement over Physlib and Mathlib, with each physical assumption, such as positive mass or a sub-extremal horizon, as an explicit hypothesis. A separate reviewer compares it with the original text, and the reviewed statement is frozen under a fingerprint.</p></li>
+        <li><h3>Solve</h3><p>A computer agent explores small cases, numerics and counterexamples. Up to three solvers try different strategies without seeing each other’s work, and a fresh critic finds each attempt’s weakest step.</p></li>
+        <li><h3>Verify and record</h3><p>A claimed result must pass a fidelity check against the source, a novelty re-check, three adversarial verifiers and Lean’s kernel on the frozen statement. Only then is it marked settled. Special cases stay partial.</p><p>On Codex, the Lean step is optional and runs with <code>mitty formalize</code>. A result that skips it is never listed here as settled: every settled result on this page was checked by Lean’s kernel.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="run">
+    <h2 id="run">Install and run Mitty</h2>
+    <div class="entries"><ol>
+      <li><h3>Get the code</h3>
+        <p>Use a terminal with Git and Python 3.12 or later. Install <a href="https://github.com/leanprover/elan#installation">elan</a>, Lean’s toolchain manager, and <a href="https://claude.com/claude-code">Claude Code</a>.</p>
+        <pre><code>git clone https://github.com/bendeguz06/mitty.git
+cd mitty</code></pre>
+      </li>
+      <li><h3>Install Lean and the lab’s tools</h3>
+        <p>From the checkout, install the pinned Lean toolchain, then build the Python environment and solvers. The check writes a table of what is installed. You can also run <code>/setup</code> inside Claude Code.</p>
+        <pre><code>elan toolchain install "$(cat lean-toolchain)"
+./setup.sh
+./setup.sh --check</code></pre>
+        <p><a href="{{ page.repository }}/blob/main/INSTALL.md">Full instructions for Linux, macOS and Windows</a></p>
+      </li>
+      <li><h3>Run the first proof</h3>
+        <p>This demo needs no model account. One worker proves a cancellation lemma. A second retrieves that lemma and uses it to prove a fact about packet lengths.</p>
+        <pre><code>python3 scripts/demo_reuse.py .mitty/demo
+python3 -m mitty research --store .mitty/demo/research.sqlite3 show empty-payload</code></pre>
+        <p>Look for <code>B verified</code> in the demo output. The second command shows the packet proof and its dependencies. The full evidence is in <code>.mitty/demo/evidence.json</code>.</p>
+      </li>
+      <li><h3>Attack your own problem</h3>
+        <p>Start Claude Code in the checkout. <code>/attack</code> runs the whole pipeline on one problem. <code>/hunt</code> finds open problems on its own and works through the queue. Both use your Claude account.</p>
+        <pre><code>claude
+/attack "&lt;a conjecture, URL or arXiv id&gt;"</code></pre>
+        <p><a href="{{ page.repository }}#the-pipeline">The full pipeline in the README</a></p>
+      </li>
+      <li><h3>Or run it on Codex</h3>
+        <p>Install <a href="https://developers.openai.com/codex">Codex CLI</a> and sign in with your ChatGPT account. Switch to the Codex branch and build the tools. Local commands make no Codex calls.</p>
+        <pre><code>codex login
+git switch codex-experimental
+./setup.sh
+source .venv/bin/activate
+mitty hunt --mode local --limit 3</code></pre>
+        <p>To work interactively, open a Codex session from the checkout. Inside it, <code>$mitty attack</code>, <code>$mitty hunt</code>, <code>$mitty resume</code> and <code>$mitty publish</code> do the same jobs as the terminal commands. Add <code>--mode economical</code> or <code>--mode publication</code> and a <code>--budget</code> to the terminal commands to spend allowance.</p>
+        <pre><code>mitty session resume
+mitty attack - --slug my-problem --mode publication --budget 250000 &lt; statement.md</code></pre>
+        <p><a href="{{ page.repository }}/tree/codex-experimental#readme">The Codex README</a></p>
+      </li>
+    </ol></div>
+  </section>
+
+  <section class="section" aria-labelledby="branches">
+    <div><h2 id="branches">Branches and origins</h2></div>
+    <div class="entries">
+      <h3><a href="{{ page.repository }}/tree/main">main</a></h3>
+      <p>The default branch, and the one to install. It runs on Claude Code. The <a href="{{ page.repository }}/tree/first-physics-result">first-physics-result</a> tag preserves the code, ledger and proof artifacts of the first physics result.</p>
+      <h3><a href="{{ page.repository }}/tree/codex-experimental">codex-experimental</a></h3>
+      <p>The Codex version, kept separate from <code>main</code>. It holds the black hole and entropy formalizations linked above.</p>
+      <h3>Upstream</h3>
+      <p>Mitty is a fork of <a href="https://github.com/TRBF/kogaion">Kogaion</a>. Its discovery process, literature checks and adversarial review come from that project. Mitty adds reviewed Lean statements, kernel verification and a store of reusable proofs. <a href="https://kogaion-lab.com/">Visit the Kogaion lab</a>.</p>
+    </div>
+  </section>
+</article>

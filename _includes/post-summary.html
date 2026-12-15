@@ -1,0 +1,5 @@
+<article class="summary">
+  <time class="meta" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d %B %Y" }}</time>
+  <{{ include.heading }}><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></{{ include.heading }}>
+  <p>{{ post.description | escape }}</p>
+</article>

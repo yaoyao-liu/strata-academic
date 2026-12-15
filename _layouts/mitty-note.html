@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<article class="mitty research-note">
+  <header>
+    <p class="meta"><a href="{{ '/mitty/' | relative_url }}">Mitty</a> · {% if page.result_status %}{{ page.result_status | escape }} · {% elsif page.candidate %}{{ page.draft_status | default: 'Unverified draft' | escape }} · {% endif %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%-d %B %Y' }}</time></p>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.lean_url %}<p class="result-source" id="lean-proof"><a href="{{ page.lean_url }}">Lean formalization</a></p>{% endif %}
+    <p class="abstract"><strong>Abstract.</strong> {{ page.description | escape }}</p>
+  </header>
+  <div class="result-description">
+    {{ content }}
+  </div>
+</article>
