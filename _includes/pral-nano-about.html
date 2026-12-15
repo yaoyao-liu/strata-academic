@@ -9,5 +9,4 @@
   <h2 id="how-it-works">How it works</h2>
   <p>The prover starts with an empty stack “S”. Each move pushes a fresh copy of an axiom (Ax1, Ax2 or Ax3) or applies MP. When the stack is the goal, the search stops.</p>
   <p>The policy is a tiny transformer encoder: 2 layers, 4 heads, width 64. It looks at the stack and the goal and scores every possible next move. The search opens the best-scored candidates first (<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Best-first_search">best-first search</a>). It has a max amount of steps of 7 and a search budget of 256 “expansions”. If it hits the budget, the search stops. If the formula isn’t a tautology, no proof exists and it doesn’t even start.</p>
-  <p>Training: Round 0 is 512 initial random attempts. Every attempt that ends in a verified proof becomes training data. Then come 10 model-guided rounds, each with 512 attempts using the current checkpoint, 1 epoch, batch size 64, Adam, learning rate 0.001. A better policy finds more proofs, which gives more data, which gives a better policy.</p>
 </section>
