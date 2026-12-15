@@ -66,19 +66,7 @@ stylesheet: /assets/css/pral-nano.css
     <p class="rule-math"><math displaystyle="true"><mfrac><mrow><mi>A</mi><mspace width="2em"/><mi>A</mi><mo>→</mo><mi>B</mi></mrow><mi>B</mi></mfrac></math></p>
   </section>
 
-  <section aria-labelledby="what-is-it">
-    <h2 id="what-is-it">What is it</h2>
-    <p>pral-nano is a (very) small self-supervised agent for theorem discovery in propositional logic. It has 90,436 parameters and the model is 362 kB (it runs in your browser).</p>
-    <p>It doesn’t train on human proofs or on a list of theorems. It only gets the 3 Hilbert axioms and MP. It does its thing and gets the proofs, keeps the ones that work, and trains its policy on them (hence self-supervised).</p>
-    <p>Every proof is automatically verified in Python (whether the next action is legal or not).</p>
-  </section>
-
-  <section aria-labelledby="how-it-works">
-    <h2 id="how-it-works">How it works</h2>
-    <p>The prover starts with an empty stack “S”. Each move pushes a fresh copy of an axiom (Ax1, Ax2 or Ax3) or applies MP. When the stack is the goal, the search stops.</p>
-    <p>The policy is a tiny transformer encoder: 2 layers, 4 heads, width 64. It looks at the stack and the goal and scores every possible next move. The search opens the best-scored candidates first (<a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Best-first_search">best-first search</a>). It has a max amount of steps of 7 and a search budget of 256 “expansions”. If it hits the budget, the search stops. If the formula isn’t a tautology, no proof exists and it doesn’t even start.</p>
-    <p>Training: Round 0 is 512 initial random attempts. Every attempt that ends in a verified proof becomes training data. Then come 10 model-guided rounds, each with 512 attempts using the current checkpoint, 1 epoch, batch size 64, Adam, learning rate 0.001. A better policy finds more proofs, which gives more data, which gives a better policy.</p>
-  </section>
+  {% include pral-nano-about.html %}
 </article>
 <noscript>Enable JavaScript to try the proof search in your browser.</noscript>
 <script type="module" src="{{ '/pral-nano/demo.js' | relative_url }}?v=0d83ce6c634b"></script>

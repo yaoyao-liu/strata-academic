@@ -13,6 +13,7 @@ Dir.mktmpdir("pral-site") do |out|
   article = html[/<article class="pral-nano">.*?<\/article>/m]
   bundle = Dir[File.join(out, "assets", "*.js")]
   abort "Unexpected Vite output" unless article && bundle.size == 1
+  # The What is it / How it works text lives only on this site, in _includes/pral-nano-about.html.
   js = File.binread(bundle.first)
   abort "Expected the in-browser proof engine" if js.include?("localhost:8000") || !js.include?("model/policy.bin")
 
@@ -33,7 +34,7 @@ Dir.mktmpdir("pral-site") do |out|
     body_class: pral-nano-page
     stylesheet: /assets/css/pral-nano.css
     ---
-    #{article}
+    #{article.sub(%r{</article>\z}, "\n  {% include pral-nano-about.html %}\n</article>")}
     <noscript>Enable JavaScript to try the proof search in your browser.</noscript>
     <script type="module" src="{{ '/pral-nano/demo.js' | relative_url }}?v=#{version}"></script>
   PAGE
