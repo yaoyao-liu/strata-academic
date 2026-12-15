@@ -24,10 +24,10 @@ a community-based problem-solving platform for students of mathematics and physi
 <span class="meta">2026</span><br>
 building cellular automaton hobby projects.
 
-### <a class="project" href="{{ '/assets/VWA_final.pdf' | relative_url }}">VWA thesis</a> (pre-scientific thesis)
+### <a class="project" href="{{ '/assets/VWA_final.pdf' | relative_url }}">vwa thesis</a> (pre-scientific thesis)
 <span class="meta">2024–26</span><br>
-*Die Eisriesen: Ein Blick auf Uranus und Neptun*<br>
-EN: *The Ice Giants: A Look at Uranus and Neptune*
+*die eisriesen: ein blick auf uranus und neptun*<br>
+en: *the ice giants: a look at uranus and neptune*
 
 ### <a class="project" href="https://github.com/bendeguz06/Py3Molecule">py3molecule</a>
 <span class="meta">2025</span><br>
