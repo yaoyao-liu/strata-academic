@@ -1,6 +1,6 @@
 ---
 layout: homepage
-bio: i'm 20, from hungary, a first-year physics student at ETH Zürich and interested in automated systems.
+bio: i'm 20, from hungary, a first-year physics student at eth zürich and interested in automated systems.
 ---
 
 <section class="section" aria-labelledby="projects" markdown="1">
