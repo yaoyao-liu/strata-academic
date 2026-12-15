@@ -14,7 +14,7 @@ a (very) small self-supervised agent for theorem discovery in propositional logi
 
 ### <a class="project" href="{{ '/mitty/' | relative_url }}">mitty</a>
 <span class="meta">2026</span><br>
-solve physics with Claude Code and Codex.
+solve physics with claude code and codex.
 
 ### <a class="project" href="https://github.com/Polya-gh/">polya</a>
 <span class="meta">2026 · discontinued</span><br>
@@ -29,9 +29,9 @@ building cellular automaton hobby projects.
 *Die Eisriesen: Ein Blick auf Uranus und Neptun*<br>
 EN: *The Ice Giants: A Look at Uranus and Neptune*
 
-### <a class="project" href="https://github.com/bendeguz06/Py3Molecule">py3Molecule</a>
+### <a class="project" href="https://github.com/bendeguz06/Py3Molecule">py3molecule</a>
 <span class="meta">2025</span><br>
-interactive 3D visualization of molecules.
+interactive 3d visualization of molecules.
 </div>
 </section>
 
@@ -40,15 +40,15 @@ interactive 3D visualization of molecules.
 {: #selected-competitions }
 
 <div class="entries" markdown="1">
-### athletica Galactica finalist
-hungarian IOAA qualifying competition. qualified for the finals in Budapest and did not attend.<br>
+### athletica galactica finalist
+hungarian ioaa qualifying competition. qualified for the finals in budapest and did not attend.<br>
 [certificate]({{ '/assets/athletica_galactica_certificate.png' | relative_url }}) · 2024/25
 
-### PRAMUN XVII
-represented the Republic of Korea in Disarmament 2.<br>
+### pramun xvii
+represented the republic of korea in disarmament 2.<br>
 prague · 2025
 
-### canSat – ESERO Austria
+### cansat – esero austria
 can-sized satellite building competition.<br>
 [aftermovie](https://www.youtube.com/watch?v=yM3BTNvkPlo&t) · linz · 2024/25
 </div>
