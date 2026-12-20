@@ -39,74 +39,62 @@ repository: https://github.com/bendeguz06/mitty
   <section class="section" aria-labelledby="how">
     <h2 id="how">How it works</h2>
     <div class="entries">
-      <p>Mitty runs in two setups, and both lead to the same result: a claim checked against its source and verified by Lean.</p>
-      <p><strong>On Claude Code (<code>main</code>).</strong> Give Claude Code a conjecture from a physics paper: a plain statement, a URL or an arXiv id. The session plans, sends work to subagents and keeps a ledger. It never does the mathematics itself.</p>
-      <p><strong>On Codex (<code>codex-experimental</code>).</strong> Give Codex the same kind of input, either with <code>mitty attack</code> in the terminal or with <code>$mitty attack</code> inside a Codex session. Mitty first does all the work it can locally: it ranks the queue, finds related results and checks the algebra exactly with SymPy. None of this uses any of your Codex allowance. Live work only starts when you choose a mode:</p>
-      <ul>
-        <li><strong>Economical mode</strong> makes one Codex turn for a combined literature search and proof attempt. Its output stays an unverified draft.</li>
-        <li><strong>Publication mode</strong> runs the full pipeline below, then builds a PDF of the paper.</li>
-      </ul>
-      <p>Every live run stays under the token ceilings you set. A handoff file records where the work stopped, so the next session continues from there.</p>
+      <p>Bring a conjecture: a plain statement, a link or an arXiv id. Agents check what is already known, you choose how to attack it, and they write a draft that five independent reviews try to break. Mitty works the same way in Claude Code and in Codex.</p>
       <ol>
-        <li><h3>Intake and literature check</h3><p>A scout records the verbatim statement and its source. A literature checker searches arXiv, Scholar, zbMATH and forward citations, and stops any problem that is already solved.</p></li>
-        <li><h3>Formalize and freeze</h3><p>A formalizer writes the claim as a Lean statement over Physlib and Mathlib, with each physical assumption, such as positive mass or a sub-extremal horizon, as an explicit hypothesis. A separate reviewer compares it with the original text, and the reviewed statement is frozen under a fingerprint.</p></li>
-        <li><h3>Solve</h3><p>A computer agent explores small cases, numerics and counterexamples. Up to three solvers try different strategies without seeing each other’s work, and a fresh critic finds each attempt’s weakest step.</p></li>
-        <li><h3>Verify and record</h3><p>A claimed result must pass a fidelity check against the source, a novelty re-check, three adversarial verifiers and Lean’s kernel on the frozen statement. Only then is it marked settled. Special cases stay partial.</p><p>On Codex, the Lean step is optional and runs with <code>mitty formalize</code>. A result that skips it is never listed here as settled: every settled result on this page was checked by Lean’s kernel.</p></li>
+        <li><h3>Check the literature</h3><p>Agents record the exact statement and its source, then search papers, citations and code repositories. Problems that are already solved stop here.</p></li>
+        <li><h3>Choose a direction</h3><p>Mitty shows two to four ways to attack the problem, each with honest odds and its main risk. You pick one, combine them or write your own. It asks again only when a round fails.</p></li>
+        <li><h3>Solve in rounds</h3><p>The first round, <code>bare</code>, has one solver. If it fails, <code>small</code> has two and <code>stark</code> has three, each working without seeing the others. A critic then tests the weakest step of the strongest attempt.</p></li>
+        <li><h3>Review the draft</h3><p>Five fresh agents see only the problem and the draft. One checks that it proves the original statement, one checks that it is new, and three look for an error. A real objection sends the draft back to the solvers.</p></li>
+        <li><h3>Formalize in Lean</h3><p>This is a separate pipeline that you start once a draft has passed its reviews. The claim becomes a Lean statement over Physlib and Mathlib, with each physical assumption, such as positive mass or a sub-extremal horizon, as an explicit hypothesis. A reviewer compares it with the original, the statement is frozen, and Lean’s kernel checks the proof.</p></li>
       </ol>
+      <p>A draft that passes its reviews is not listed here as settled until Lean has checked it. Special cases stay partial.</p>
     </div>
   </section>
 
   <section class="section" aria-labelledby="run">
     <h2 id="run">Install and run Mitty</h2>
     <div class="entries"><ol>
-      <li><h3>Get the code</h3>
-        <p>Use a terminal with Git and Python 3.12 or later. Install <a href="https://github.com/leanprover/elan#installation">elan</a>, Lean’s toolchain manager, and <a href="https://claude.com/claude-code">Claude Code</a>.</p>
+      <li><h3>Get the code and build the tools</h3>
+        <p>Use a terminal with Git and Python 3.12 or later. The check lists what is installed.</p>
         <pre><code>git clone https://github.com/bendeguz06/mitty.git
-cd mitty</code></pre>
-      </li>
-      <li><h3>Install Lean and the lab’s tools</h3>
-        <p>From the checkout, install the pinned Lean toolchain, then build the Python environment and solvers. The check writes a table of what is installed. You can also run <code>/setup</code> inside Claude Code.</p>
-        <pre><code>elan toolchain install "$(cat lean-toolchain)"
+cd mitty
 ./setup.sh
 ./setup.sh --check</code></pre>
         <p><a href="{{ page.repository }}/blob/main/INSTALL.md">Full instructions for Linux, macOS and Windows</a></p>
       </li>
-      <li><h3>Run the first proof</h3>
-        <p>This demo needs no model account. One worker proves a cancellation lemma. A second retrieves that lemma and uses it to prove a fact about packet lengths.</p>
-        <pre><code>python3 scripts/demo_reuse.py .mitty/demo
-python3 -m mitty research --store .mitty/demo/research.sqlite3 show empty-payload</code></pre>
-        <p>Look for <code>B verified</code> in the demo output. The second command shows the packet proof and its dependencies. The full evidence is in <code>.mitty/demo/evidence.json</code>.</p>
-      </li>
-      <li><h3>Attack your own problem</h3>
-        <p>Start Claude Code in the checkout. <code>/attack</code> runs the whole pipeline on one problem. <code>/hunt</code> finds open problems on its own and works through the queue. Both use your Claude account.</p>
+      <li><h3>Attack a problem</h3>
+        <p>Install <a href="https://claude.com/claude-code">Claude Code</a> or <a href="https://developers.openai.com/codex">Codex</a>, sign in with your subscription and open it in the checkout. In Claude Code:</p>
         <pre><code>claude
-/attack "&lt;a conjecture, URL or arXiv id&gt;"</code></pre>
-        <p><a href="{{ page.repository }}#the-pipeline">The full pipeline in the README</a></p>
+/mitty attack "&lt;a conjecture, link or arXiv id&gt;"</code></pre>
+        <p>In Codex:</p>
+        <pre><code>codex
+$mitty attack "&lt;a conjecture, link or arXiv id&gt;"</code></pre>
+        <p>Use <code>hunt</code> instead of <code>attack</code> to let Mitty find open problems and work through them, and <code>resume</code> to continue where you stopped.</p>
       </li>
-      <li><h3>Or run it on Codex</h3>
-        <p>Install <a href="https://developers.openai.com/codex">Codex CLI</a> and sign in with your ChatGPT account. Switch to the Codex branch and build the tools. Local commands make no Codex calls.</p>
-        <pre><code>codex login
-git switch codex-experimental
-./setup.sh
-source .venv/bin/activate
-mitty hunt --mode local --limit 3</code></pre>
-        <p>To work interactively, open a Codex session from the checkout. Inside it, <code>$mitty attack</code>, <code>$mitty hunt</code>, <code>$mitty resume</code> and <code>$mitty publish</code> do the same jobs as the terminal commands. Add <code>--mode economical</code> or <code>--mode publication</code> and a <code>--budget</code> to the terminal commands to spend allowance.</p>
-        <pre><code>mitty session resume
-mitty attack - --slug my-problem --mode publication --budget 250000 &lt; statement.md</code></pre>
-        <p><a href="{{ page.repository }}/tree/codex-experimental#readme">The Codex README</a></p>
+      <li><h3>Or let it run without you</h3>
+        <p>Add <code>auto</code> and Mitty runs the whole loop in the background, chooses its own directions and writes down why. From a terminal, choose whose subscription to use. A full run can use several hundred thousand tokens.</p>
+        <pre><code>source .venv/bin/activate
+mitty attack "&lt;problem&gt;" --auto --backend claude
+mitty status</code></pre>
+        <p>Ranking the queue with <code>mitty hunt</code> and checking algebra are free and use no model. <a href="{{ page.repository }}/blob/main/docs/RUNNING.md">Background runs and token limits</a></p>
+      </li>
+      <li><h3>Try the Lean checker</h3>
+        <p>You need Lean only for this demo and for formalizing. Install <a href="https://github.com/leanprover/elan#installation">elan</a>, Lean’s toolchain manager, first. The demo needs no model account. One worker proves a cancellation lemma. A second retrieves that lemma and uses it to prove a fact about packet lengths.</p>
+        <pre><code>elan toolchain install "$(cat lean-toolchain)"
+python3 scripts/demo_reuse.py .mitty/demo
+python3 -m mitty research --store .mitty/demo/research.sqlite3 show empty-payload</code></pre>
+        <p>Look for <code>B verified</code> in the demo output. The last command shows the packet proof and its dependencies.</p>
       </li>
     </ol></div>
   </section>
 
-  <section class="section" aria-labelledby="branches">
-    <div><h2 id="branches">Branches and origins</h2></div>
+  <section class="section" aria-labelledby="origins">
+    <div><h2 id="origins">Source and origins</h2></div>
     <div class="entries">
-      <h3><a href="{{ page.repository }}/tree/main">main</a></h3>
-      <p>The default branch, and the one to install. It runs on Claude Code. The <a href="{{ page.repository }}/tree/first-physics-result">first-physics-result</a> tag preserves the code, ledger and proof artifacts of the first physics result.</p>
-      <h3><a href="{{ page.repository }}/tree/codex-experimental">codex-experimental</a></h3>
-      <p>The Codex version, kept separate from <code>main</code>. It holds the black hole and entropy formalizations linked above.</p>
+      <h3><a href="{{ page.repository }}">One repository</a></h3>
+      <p>The <code>main</code> branch holds everything: the shared skill for Claude Code and Codex, the research record of every problem, and the Lean proofs. The <a href="{{ page.repository }}/blob/main/ORCHESTRATOR.md">research protocol</a> describes each step. The <a href="{{ page.repository }}/tree/first-physics-result">first-physics-result</a> tag preserves the code, ledger and proof artifacts of the first physics result.</p>
       <h3>Upstream</h3>
-      <p>Mitty is a fork of <a href="https://github.com/TRBF/kogaion">Kogaion</a>. Its discovery process, literature checks and adversarial review come from that project. Mitty adds reviewed Lean statements, kernel verification and a store of reusable proofs. <a href="https://kogaion-lab.com/">Visit the Kogaion lab</a>.</p>
+      <p>Mitty is a fork of <a href="https://github.com/TRBF/kogaion">Kogaion</a>. Its discovery process, literature checks and adversarial review come from that project. Mitty adds human direction, reviewed Lean statements, kernel verification and a store of reusable proofs. <a href="https://kogaion-lab.com/">Visit the Kogaion lab</a>.</p>
     </div>
   </section>
 </article>

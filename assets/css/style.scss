@@ -88,7 +88,7 @@ p { margin: .65em 0 0; }
 .repo-link:hover { border-color: var(--accent); text-decoration: underline; }
 .mitty .intro { border-bottom: 1px solid var(--line); }
 .mitty .entries { min-width: 0; }
-.mitty .entries p + p { margin-top: .8em; }
+.mitty .entries :is(p, ol) + :is(p, ol) { margin-top: .8em; }
 .mitty .bio { font-size: clamp(1.5rem, 2.5vw, 2rem); }
 .mitty .result-description { font-size: clamp(1.15rem, 1.7vw, 1.35rem); line-height: 1.55; }
 .mitty .result-description math { font-family: math; }
