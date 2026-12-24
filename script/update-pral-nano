@@ -12,6 +12,7 @@ Dir.mktmpdir("pral-site") do |out|
   html = File.read(File.join(out, "index.html"))
   article = html[/<article class="pral-nano">.*?<\/article>/m]
   article = article&.gsub("<mi>", '<mi mathvariant="normal">') # upright letters, like Try these out
+  article = article&.sub("paper(!): ", "unofficial implementation of Ota, Osa &amp; Harada (2026): ")
   bundle = Dir[File.join(out, "assets", "*.js")]
   abort "Unexpected Vite output" unless article && bundle.size == 1
   # The What is it / How it works text lives only on this site, in _includes/pral-nano-about.html.

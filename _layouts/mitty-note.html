@@ -7,6 +7,7 @@ layout: default
     <h1>{{ page.title | escape }}</h1>
     {% if page.lean_url %}<p class="result-source" id="lean-proof"><a href="{{ page.lean_url }}">Lean formalization</a></p>{% endif %}
     <p class="abstract"><strong>Abstract.</strong> {{ page.description | escape }}</p>
+    <p class="result-source"><span>AI-generated, Lean-checked where linked, not peer reviewed.</span></p>
   </header>
   <div class="result-description">
     {{ content }}

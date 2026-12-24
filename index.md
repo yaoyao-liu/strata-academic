@@ -10,11 +10,11 @@ bio: i'm 20, from hungary, a first-year physics student at eth zürich and inter
 <div class="entries" markdown="1">
 ### <a class="project" href="{{ '/pral-nano/' | relative_url }}">pral-nano</a>
 <span class="meta">2026</span><br>
-a (very) small self-supervised agent for theorem discovery in propositional logic
+a (very) small theorem prover for propositional logic that runs in your browser, based on ota, osa & harada (2026)
 
 ### <a class="project" href="{{ '/mitty/' | relative_url }}">mitty</a>
 <span class="meta">2026</span><br>
-solve physics with claude code and codex
+a fork of [kogaion](https://github.com/TRBF/kogaion) that attacks open physics problems with claude code and codex, and checks proofs in lean
 
 ### <a class="project" href="https://github.com/Polya-gh/">polya</a>
 <span class="meta">2026 · discontinued</span><br>
@@ -22,7 +22,7 @@ a community-based problem-solving platform for students of mathematics and physi
 
 ### <a class="project" href="https://github.com/bendeguz06/pilinszky">pilinszky</a>
 <span class="meta">2026</span><br>
-interactive ai avatar of hungarian poet pilinszky
+interactive voice avatar of the hungarian poet jános pilinszky, built with [mester](https://github.com/MesterMan03)
 
 ### <a class="project" href="https://github.com/bendeguz06/openwhistle">openwhistle</a>
 <span class="meta">2026 · unfinished</span><br>

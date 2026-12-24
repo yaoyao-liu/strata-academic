@@ -7,7 +7,7 @@ repository: https://github.com/bendeguz06/mitty
 <article class="mitty">
   <header class="intro">
     <h1>Mitty</h1>
-    <p class="bio">Solve physics with Claude Code and Codex.</p>
+    <p class="bio">Attack open physics problems with Claude Code and Codex. A fork of <a href="https://github.com/TRBF/kogaion">Kogaion</a>.</p>
   </header>
 
   {% assign drafts = site.mitty_results | where: 'candidate', true | sort: 'date' | reverse %}
@@ -17,9 +17,9 @@ repository: https://github.com/bendeguz06/mitty
   <section class="results-overview" aria-labelledby="results">
     <h2 id="results">Mitty’s research results</h2>
     <div class="totals">
-      <div><p class="total">{{ complete.size }}</p><h3>Problems settled</h3><p>The full claim was proved or disproved, and Lean’s kernel checked the proof.</p></div>
-      <div><p class="total">{{ partials.size }}</p><h3>Partial results</h3><p>The claim was checked by computer for small cases only. These problems are not settled.</p></div>
-      <div><p class="total">97</p><h3>Supporting lemmas</h3><p>Smaller statements Lean verified on the way to the settled results, kept for reuse in later proofs.</p></div>
+      <div><p class="total">{{ complete.size }}</p><h3>Formally verified results</h3><p>Lean’s kernel checked a proof or disproof of each claim. The two entropy proofs are listed separately because their novelty is uncertain.</p></div>
+      <div><p class="total">{{ partials.size }}</p><h3>Partial results</h3><p>Checked by computer for small cases only.</p></div>
+      <div><p class="total">97</p><h3>Supporting lemmas</h3><p>Smaller statements Lean verified on the way to the verified results, kept for reuse in later proofs.</p></div>
     </div>
   </section>
 
@@ -39,7 +39,7 @@ repository: https://github.com/bendeguz06/mitty
   <section class="section" aria-labelledby="how">
     <h2 id="how">How it works</h2>
     <div class="entries">
-      <p>Bring a conjecture: a plain statement, a link or an arXiv id. Agents check what is already known, you choose how to attack it, and they write a draft that five independent reviews try to break. Mitty works the same way in Claude Code and in Codex.</p>
+      <p>Bring a conjecture: a plain statement, a link or an arXiv id. Agents check what is already known, you choose how to attack it, and they write a draft that five independent AI reviews try to break. Mitty works the same way in Claude Code and in Codex.</p>
       <ol>
         <li><h3>Check the literature</h3><p>Agents record the exact statement and its source, then search papers, citations and code repositories. Problems that are already solved stop here.</p></li>
         <li><h3>Choose a direction</h3><p>Mitty shows two to four ways to attack the problem, each with honest odds and its main risk. You pick one, combine them or write your own. It asks again only when a round fails.</p></li>
@@ -47,7 +47,7 @@ repository: https://github.com/bendeguz06/mitty
         <li><h3>Review the draft</h3><p>Five fresh agents see only the problem and the draft. One checks that it proves the original statement, one checks that it is new, and three look for an error. A real objection sends the draft back to the solvers.</p></li>
         <li><h3>Formalize in Lean</h3><p>This is a separate pipeline that you start once a draft has passed its reviews. The claim becomes a Lean statement over Physlib and Mathlib, with each physical assumption, such as positive mass or a sub-extremal horizon, as an explicit hypothesis. A reviewer compares it with the original, the statement is frozen, and Lean’s kernel checks the proof.</p></li>
       </ol>
-      <p>A draft that passes its reviews is not listed here as settled until Lean has checked it. Special cases stay partial.</p>
+      <p>A draft that passes its reviews is not listed here as verified until Lean has checked it. Special cases stay partial.</p>
     </div>
   </section>
 
