@@ -10,7 +10,7 @@ bio: i'm 20, from hungary, a first-year physics student at eth zürich and inter
 <div class="entries" markdown="1">
 ### <a class="project" href="{{ '/pral-nano/' | relative_url }}">pral-nano</a>
 <span class="meta">2026</span><br>
-a (very) small theorem prover for propositional logic that runs in your browser, based on [this arxiv paper](https://arxiv.org/abs/2606.28747)
+a (very) small theorem prover for propositional logic that runs in your browser, based on [this paper](https://arxiv.org/abs/2606.28747)
 
 ### <a class="project" href="{{ '/mitty/' | relative_url }}">mitty</a>
 <span class="meta">2026</span><br>
