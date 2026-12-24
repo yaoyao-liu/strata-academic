@@ -1,6 +1,6 @@
 ---
 layout: homepage
-bio: i'm 20, from hungary, a first-year physics student at eth zürich
+bio: i'm 20, from hungary, and a first-year physics student at eth zürich
 ---
 
 <section class="section" aria-labelledby="projects" markdown="1">
