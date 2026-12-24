@@ -19,14 +19,7 @@ solve physics with claude code and codex
 ### <a class="project" href="https://github.com/Polya-gh/">polya</a>
 <span class="meta">2026 · discontinued</span><br>
 a community-based problem-solving platform for students of mathematics and physics
-</div>
-</section>
 
-<section class="section" aria-labelledby="earlier-projects" markdown="1">
-## earlier projects
-{: #earlier-projects }
-
-<div class="entries" markdown="1">
 ### <a class="project" href="https://github.com/bendeguz06/pilinszky">pilinszky</a>
 <span class="meta">2026</span><br>
 interactive ai avatar of hungarian poet pilinszky
@@ -45,21 +38,19 @@ building cellular automaton hobby projects
 
 ### <a class="project" href="{{ '/assets/VWA_final.pdf' | relative_url }}">vwa thesis</a> (pre-scientific thesis)
 <span class="meta">2024–26</span><br>
-*die eisriesen: ein blick auf uranus und neptun*<br>
-en: *the ice giants: a look at uranus and neptune*<br>
 derived the hamiltonian splitting for the wisdom–holman symplectic integrator from first principles using jacobi coordinates, amongst other things
 
 ### <a class="project" href="https://github.com/bendeguz06/Py3Molecule">py3molecule</a>
 <span class="meta">2025</span><br>
 interactive 3d visualization of molecules
 
-### <a class="project" href="https://github.com/bendeguz06/Matrix-characters">matrix characters</a>
+### <a class="project" href="https://www.youtube.com/watch?v=kU9vQuyaS7k">matrix characters</a>
 <span class="meta">2023</span><br>
-[matrix-like character display using only js with html](https://www.youtube.com/watch?v=kU9vQuyaS7k)
+matrix-like character display using only js with html
 
-### <a class="project" href="https://github.com/bendeguz06/Morse-Code-translator-">morse code translator</a>
+### <a class="project" href="https://www.youtube.com/watch?v=u5oWlLpNqqc&t">morse code translator</a>
 <span class="meta">2023</span><br>
-[morse code translator with arduino](https://www.youtube.com/watch?v=u5oWlLpNqqc&t)
+morse code translator with arduino
 
 ### <a class="project" href="https://github.com/bendeguz06/car-race">car race</a>
 <span class="meta">2022</span><br>
