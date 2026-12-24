@@ -10,7 +10,7 @@ bio: i'm 20, from hungary, a first-year physics student at eth zürich and inter
 <div class="entries" markdown="1">
 ### <a class="project" href="{{ '/pral-nano/' | relative_url }}">pral-nano</a>
 <span class="meta">2026</span><br>
-a (very) small theorem prover for propositional logic that runs in your browser, based on ota, osa & harada (2026)
+a (very) small theorem prover for propositional logic that runs in your browser, based on [this arxiv paper](https://arxiv.org/abs/2606.28747)
 
 ### <a class="project" href="{{ '/mitty/' | relative_url }}">mitty</a>
 <span class="meta">2026</span><br>
@@ -30,7 +30,7 @@ a typescript library for collecting anonymous reports with sqlite or supabase
 
 ### <a class="project" href="https://github.com/bendeguz06/irrfahrt">irrfahrt</a>
 <span class="meta">2026</span><br>
-1d random walk visualizer
+1d/2d random walk visualizer
 
 ### <a class="project" href="https://github.com/bendeguz06/cellular-automata">cellular automata</a> (very bad)
 <span class="meta">2026</span><br>
@@ -38,7 +38,7 @@ building cellular automaton hobby projects
 
 ### <a class="project" href="{{ '/assets/VWA_final.pdf' | relative_url }}">vwa thesis</a> (pre-scientific thesis)
 <span class="meta">2024–26</span><br>
-derived the hamiltonian splitting for the wisdom–holman symplectic integrator from first principles using jacobi coordinates, amongst other things
+worked through the hamiltonian splitting of the wisdom–holman integrator in jacobi coordinates, following rein & tamayo (2015)
 
 ### <a class="project" href="https://github.com/bendeguz06/Py3Molecule">py3molecule</a>
 <span class="meta">2025</span><br>
