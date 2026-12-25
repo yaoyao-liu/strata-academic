@@ -16,17 +16,9 @@ a (very) small theorem prover for propositional logic that runs in your browser,
 <span class="meta">2026</span><br>
 a fork of [kogaion](https://github.com/TRBF/kogaion) that attacks open physics problems with claude code and codex, and checks proofs in lean
 
-### <a class="project" href="https://github.com/Polya-gh/">polya</a>
-<span class="meta">2026 · discontinued</span><br>
-a community-based problem-solving platform for students of mathematics and physics
-
 ### <a class="project" href="https://github.com/bendeguz06/pilinszky">pilinszky</a>
 <span class="meta">2026</span><br>
 interactive voice avatar of the hungarian poet jános pilinszky, built with [mester](https://github.com/MesterMan03)
-
-### <a class="project" href="https://github.com/bendeguz06/openwhistle">openwhistle</a>
-<span class="meta">2026 · unfinished</span><br>
-a typescript library for collecting anonymous reports with sqlite or supabase
 
 ### <a class="project" href="https://github.com/bendeguz06/irrfahrt">irrfahrt</a>
 <span class="meta">2026</span><br>
