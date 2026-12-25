@@ -1,0 +1,100 @@
+---
+layout: default
+title: Mitty
+description: Explore Mitty’s results and Lean-verified proofs in physics and mathematics.
+repository: https://github.com/bendeguz06/mitty
+---
+<article class="mitty">
+  <header class="intro">
+    <h1>Mitty</h1>
+    <p class="bio">Attack open physics problems with Claude Code and Codex. A fork of <a href="https://github.com/TRBF/kogaion">Kogaion</a>.</p>
+  </header>
+
+  {% assign drafts = site.mitty_results | where: 'candidate', true | sort: 'date' | reverse %}
+  {% assign results = site.mitty_results | where_exp: 'note', 'note.candidate != true' | where_exp: 'note', 'note.standalone != true' | sort: 'date' | reverse %}
+  {% assign complete = results | where_exp: 'note', 'note.partial != true' %}
+  {% assign partials = results | where: 'partial', true %}
+  <section class="results-overview" aria-labelledby="results">
+    <h2 id="results">Mitty’s research results</h2>
+    <div class="totals">
+      <div><p class="total">{{ complete.size }}</p><h3>Formally verified results</h3><p>Lean’s kernel checked a proof or disproof of each claim. The two entropy proofs are listed separately because their novelty is uncertain.</p></div>
+      <div><p class="total">{{ partials.size }}</p><h3>Partial results</h3><p>Checked by computer for small cases only.</p></div>
+      <div><p class="total">97</p><h3>Supporting lemmas</h3><p>Smaller statements Lean verified on the way to the verified results, kept for reuse in later proofs.</p></div>
+    </div>
+  </section>
+
+  {% assign standalone = site.mitty_results | where: 'standalone', true | sort: 'date' | reverse %}
+  {% assign notes = standalone | concat: drafts | concat: complete | concat: partials %}
+  {% for note in notes %}
+    <section class="result-entry" aria-labelledby="{{ note.anchor }}">
+      <h2 id="{{ note.anchor }}"><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a></h2>
+      <p class="meta">
+        <time datetime="{{ note.date | date: '%Y-%m-%d' }}">{{ note.date | date: '%-d %B %Y' }}</time>
+        {% if note.candidate %} · {{ note.draft_status | default: 'Unverified draft' | escape }}{% endif %}
+        {% if note.lean_url %} · <a href="{{ note.lean_url }}">Lean formalization</a>{% endif %}
+      </p>
+    </section>
+  {% endfor %}
+
+  <section class="section" aria-labelledby="how">
+    <h2 id="how">How it works</h2>
+    <div class="entries">
+      <p>Bring a conjecture: a plain statement, a link or an arXiv id. Agents check what is already known, you choose how to attack it, and they write a draft that five independent AI reviews try to break. Mitty works the same way in Claude Code and in Codex.</p>
+      <ol>
+        <li><h3>Check the literature</h3><p>Agents record the exact statement and its source, then search papers, citations and code repositories. Problems that are already solved stop here.</p></li>
+        <li><h3>Choose a direction</h3><p>Mitty shows two to four ways to attack the problem, each with honest odds and its main risk. You pick one, combine them or write your own. It asks again only when a round fails.</p></li>
+        <li><h3>Solve in rounds</h3><p>The first round, <code>bare</code>, has one solver. If it fails, <code>small</code> has two and <code>stark</code> has three, each working without seeing the others. A critic then tests the weakest step of the strongest attempt.</p></li>
+        <li><h3>Review the draft</h3><p>Five fresh agents see only the problem and the draft. One checks that it proves the original statement, one checks that it is new, and three look for an error. A real objection sends the draft back to the solvers.</p></li>
+        <li><h3>Formalize in Lean</h3><p>This is a separate pipeline that you start once a draft has passed its reviews. The claim becomes a Lean statement over Physlib and Mathlib, with each physical assumption, such as positive mass or a sub-extremal horizon, as an explicit hypothesis. A reviewer compares it with the original, the statement is frozen, and Lean’s kernel checks the proof.</p></li>
+      </ol>
+      <p>A draft that passes its reviews is not listed here as verified until Lean has checked it. Special cases stay partial.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="run">
+    <h2 id="run">Install and run Mitty</h2>
+    <div class="entries"><ol>
+      <li><h3>Get the code and build the tools</h3>
+        <p>Use a terminal with Git and Python 3.12 or later. The check lists what is installed.</p>
+        <pre><code>git clone https://github.com/bendeguz06/mitty.git
+cd mitty
+./setup.sh
+./setup.sh --check</code></pre>
+        <p><a href="{{ page.repository }}/blob/main/INSTALL.md">Full instructions for Linux, macOS and Windows</a></p>
+      </li>
+      <li><h3>Attack a problem</h3>
+        <p>Install <a href="https://claude.com/claude-code">Claude Code</a> or <a href="https://developers.openai.com/codex">Codex</a>, sign in with your subscription and open it in the checkout. In Claude Code:</p>
+        <pre><code>claude
+/mitty attack "&lt;a conjecture, link or arXiv id&gt;"</code></pre>
+        <p>In Codex:</p>
+        <pre><code>codex
+$mitty attack "&lt;a conjecture, link or arXiv id&gt;"</code></pre>
+        <p>Use <code>hunt</code> instead of <code>attack</code> to let Mitty find open problems and work through them, and <code>resume</code> to continue where you stopped.</p>
+      </li>
+      <li><h3>Or let it run without you</h3>
+        <p>Add <code>auto</code> and Mitty runs the whole loop in the background, chooses its own directions and writes down why. From a terminal, choose whose subscription to use. A full run can use several hundred thousand tokens.</p>
+        <pre><code>source .venv/bin/activate
+mitty attack "&lt;problem&gt;" --auto --backend claude
+mitty status</code></pre>
+        <p>Ranking the queue with <code>mitty hunt</code> and checking algebra are free and use no model. <a href="{{ page.repository }}/blob/main/docs/RUNNING.md">Background runs and token limits</a></p>
+      </li>
+      <li><h3>Try the Lean checker</h3>
+        <p>You need Lean only for this demo and for formalizing. Install <a href="https://github.com/leanprover/elan#installation">elan</a>, Lean’s toolchain manager, first. The demo needs no model account. One worker proves a cancellation lemma. A second retrieves that lemma and uses it to prove a fact about packet lengths.</p>
+        <pre><code>elan toolchain install "$(cat lean-toolchain)"
+python3 scripts/demo_reuse.py .mitty/demo
+python3 -m mitty research --store .mitty/demo/research.sqlite3 show empty-payload</code></pre>
+        <p>Look for <code>B verified</code> in the demo output. The last command shows the packet proof and its dependencies.</p>
+      </li>
+    </ol></div>
+  </section>
+
+  <section class="section" aria-labelledby="origins">
+    <div><h2 id="origins">Source and origins</h2></div>
+    <div class="entries">
+      <h3><a href="{{ page.repository }}">One repository</a></h3>
+      <p>The <code>main</code> branch holds everything: the shared skill for Claude Code and Codex, the research record of every problem, and the Lean proofs. The <a href="{{ page.repository }}/blob/main/ORCHESTRATOR.md">research protocol</a> describes each step. The <a href="{{ page.repository }}/tree/first-physics-result">first-physics-result</a> tag preserves the code, ledger and proof artifacts of the first physics result.</p>
+      <h3>Upstream</h3>
+      <p>Mitty is a fork of <a href="https://github.com/TRBF/kogaion">Kogaion</a>. Its discovery process, literature checks and adversarial review come from that project. Mitty adds human direction, reviewed Lean statements, kernel verification and a store of reusable proofs. <a href="https://kogaion-lab.com/">Visit the Kogaion lab</a>.</p>
+    </div>
+  </section>
+</article>

@@ -5,3 +5,5 @@ Gemfile.lock
 .DS_Store
 .jekyll-cache
 git-update.sh
+.wrangler/
+.bundle/

@@ -1,0 +1,21 @@
+---
+title: Size bounds for a Kerr–Newman black hole viewed from its pole
+description: Viewed along its rotation axis, a Kerr–Newman black hole casts a shadow of radius at most 3√3 times its mass. Feng and Lü found numerical evidence for this bound and two related inequalities linking the shadow, photon orbit and horizon. Lean’s kernel checked all three, including for extremal black holes.
+anchor: kerr-newman-polar-view
+date: 2026-12-10
+outcome: All three polar-view size inequalities proved
+checked_by: Lean proof, checked by the kernel
+lean_url: https://github.com/bendeguz06/mitty/blob/f1c29ceeda39b03f43e0244a4a1a8e936c56f871/examples/physics/black-holes/KerrNewmanPolarView.lean
+repository: https://github.com/bendeguz06/mitty
+---
+{% assign source = 'https://github.com/bendeguz06/mitty/blob/cf834b4/problems/kerr-newman-polar-view-size-inequalities' %}
+<h2 id="problem">How large can the shadow be?</h2>
+<p>Feng and Lü compared three lengths for an observer looking along the rotation axis. Write <i>R</i><sub>+</sub> for the area radius of the horizon, <i>R</i><sub>ph</sub> for the size of the polar photon orbit as defined in their paper, and <i>R</i><sub>sh</sub> for the apparent radius of the shadow. In units where <i>G</i> = <i>c</i> = 1, their three inequalities form a single chain. <a href="https://arxiv.org/abs/1911.12368">Feng and Lü, section 4.1</a>.</p>
+<p class="formula">(3/2) <i>R</i><sub>+</sub> ≤ <i>R</i><sub>ph</sub> ≤ <i>R</i><sub>sh</sub>/√3 ≤ 3<i>m</i>.</p>
+<h2>Locating the photon orbit</h2>
+<p>For mass <i>m</i> &gt; 0, spin parameter <i>a</i> and charge <i>q</i> satisfying <i>a</i>² + <i>q</i>² ≤ <i>m</i>², the orbit’s coordinate radius <i>r</i> is the largest real root of the cubic</p>
+<p class="formula"><i>p</i>(<i>r</i>) = <i>r</i>³ − 3<i>mr</i>² + (<i>a</i>² + 2<i>q</i>²)<i>r</i> + <i>a</i>²<i>m</i>.</p>
+<p>The cubic is nonpositive at 2<i>m</i> and nonnegative at 3<i>m</i>, so it has a root between them. Above 3<i>m</i>, its leading terms combine to give <i>r</i>²(<i>r</i> − 3<i>m</i>) &gt; 0 and the remaining terms are nonnegative. The largest root therefore lies in [2<i>m</i>, 3<i>m</i>].</p>
+<p>Solving the cubic for <i>a</i>² gives 2<i>q</i>² ≤ <i>r</i>(3<i>m</i> − <i>r</i>). Substitution into the shadow and orbit formulas gives the two upper bounds by factoring their squared differences. For the horizon bound, both sides can be squared after checking their signs. The charge estimate then bounds the resulting polynomial below by 16<i>mr</i>²(3<i>m</i> − <i>r</i>)(<i>r</i> + 3<i>m</i>)(<i>r</i> − <i>m</i>), which is nonnegative throughout the root interval. <a href="{{ source }}/attempts/solverC.md">Full derivation</a>.</p>
+<h2>What Lean checked</h2>
+<p>The main theorem proves all three inequalities for the polar view. A companion theorem proves that the required largest root exists for every allowed mass, spin and charge. The written proof also shows that equality occurs only for Schwarzschild, where spin and charge both vanish. The equality characterization is a prose result. Other viewing angles remain outside the theorem. <a href="{{ source }}/verification.md">Verification record</a>.</p>
